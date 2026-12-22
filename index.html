@@ -136,6 +136,17 @@ h2.cmod{font-size:20px;margin:4px 0 0;color:var(--accent)}
   .wrap{padding:0}
 }
 
+.mod.locked a{opacity:.55}
+.mod.locked .tick{font-size:13px}
+.practicebox{background:#eef3f8;border:1px solid #d8e2ec;border-radius:14px;padding:15px;margin:18px 0 6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px}
+.practicebox b{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:4px}
+.practicebox p{margin:0 0 8px;font-family:inherit;font-size:15px}
+.practicebox .small{font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:6px;margin:8px 0 4px}
+.dots .dot{width:26px;height:5px;border-radius:99px;background:#e6e1d3}
+.dots .dot.on{background:var(--good)}
+.dots .dot.cur{background:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -468,13 +479,316 @@ COURSE.modules[0].quiz = {
   ]
 };
 
+window.PRACTICE = {};
+(function () {
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function mc(correct, wrongs) {
+    var opts = [{ t: correct.t, fb: "" }].concat(wrongs.map(function (w) { return { t: w.t, fb: w.fb }; }));
+    for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp; }
+    var a = 0; for (var k = 0; k < opts.length; k++) if (opts[k].t === correct.t) a = k;
+    return { q: correct.q, opts: opts, a: a, why: correct.why || "" };
+  }
+
+  PRACTICE.l1 = { goal: "Tell a description from a judgement, and name the level of language a question belongs to.", types: [
+    { name: "Description or judgement", gen: function () {
+      var items = [
+        { d: "Speakers in the north say <i>eh</i> at the end of a sentence; it marks a shared assumption.", p: "People should stop saying <i>eh</i>; it sounds uneducated.", topic: "the <i>eh</i> ending" },
+        { d: "Children say <i>goed</i> instead of <i>went</i> for about a year.", p: "Children who say <i>goed</i> need correction.", topic: "the form <i>goed</i>" },
+        { d: "The word <i>aks</i> has been in English since the eighth century.", p: "<i>Aks</i> is a mistake for <i>ask</i>.", topic: "<i>aks</i>" },
+        { d: "Many speakers drop the <i>t</i> in <i>next day</i>.", p: "Dropping the <i>t</i> is lazy speech.", topic: "the dropped <i>t</i>" },
+        { d: "Younger speakers use <i>like</i> as a filler more often than older ones.", p: "Young people use <i>like</i> too much.", topic: "the filler <i>like</i>" }
+      ];
+      var it = pick(items);
+      return mc({ q: "Which sentence is descriptive, not prescriptive?", t: it.d, why: "A description records what speakers do. It does not say whether it is good.", },
+        [{ t: it.p, fb: "That is a judgement about how people should speak, which is prescriptive." },
+         { t: "Both sentences are descriptive.", fb: "One of them tells people what they should do, so it is a judgement." },
+         { t: "Neither sentence is about language.", fb: "Both sentences are about " + it.topic + ", so both are about language." }]);
+    } },
+    { name: "Which level?", gen: function () {
+      var items = [
+        { q: "Why can English words not begin with the sound /ŋ/?", a: "Phonology", why: "It is about which sounds may appear where, which is the sound system." },
+        { q: "How is the <i>t</i> in <i>top</i> physically made?", a: "Phonetics", why: "It is about the physical production of one sound." },
+        { q: "Why does <i>unhappy</i> have two parts but <i>happy</i> has one?", a: "Morphology", why: "It is about how words are built from smaller units." },
+        { q: "Why is <i>The cat sat on the mat</i> well formed but <i>Cat the on sat mat the</i> is not?", a: "Syntax", why: "It is about how words combine into sentences." },
+        { q: "Why can <i>bank</i> mean two different things?", a: "Semantics", why: "It is about meaning." },
+        { q: "Why does <i>Can you open the window?</i> usually get a window opened, not a yes?", a: "Pragmatics", why: "It is about meaning in use: a question used as a request." }
+      ];
+      var it = pick(items);
+      var levels = ["Phonetics", "Phonology", "Morphology", "Syntax", "Semantics", "Pragmatics"];
+      var wrongs = levels.filter(function (x) { return x !== it.a; }).slice(0, 3).map(function (x) { return { t: x, fb: "That level studies something else. " + ({ Phonetics: "Phonetics is the physical sound.", Phonology: "Phonology is the pattern of sounds in a language.", Morphology: "Morphology is word structure.", Syntax: "Syntax is sentence structure.", Semantics: "Semantics is literal meaning.", Pragmatics: "Pragmatics is meaning in use." })[x] }; });
+      return mc({ q: it.q, t: it.a, why: it.why }, wrongs);
+    } }
+  ] };
+
+  PRACTICE.l2 = { goal: "Hear voicing, name the place of a sound, and read a simple transcription.", types: [
+    { name: "Voiced or voiceless", gen: function () {
+      var pairs = [["<i>zip</i>", "voiced", "the <i>z</i> buzzes"], ["<i>sip</i>", "voiceless", "the <i>s</i> is only air"], ["<i>van</i>", "voiced", "the <i>v</i> buzzes"], ["<i>fan</i>", "voiceless", "the <i>f</i> is only air"], ["<i>bin</i>", "voiced", "the <i>b</i> buzzes"], ["<i>pin</i>", "voiceless", "the <i>p</i> is only air"], ["<i>this</i>", "voiced", "the <i>th</i> buzzes"], ["<i>think</i>", "voiceless", "the <i>th</i> is only air"]];
+      var it = pick(pairs);
+      return mc({ q: "Is the first sound of " + it[0] + " voiced or voiceless?", t: it[1], why: "In " + it[0] + ", " + it[2] + "." },
+        [{ t: it[1] === "voiced" ? "voiceless" : "voiced", fb: "Put two fingers on your throat and say the word slowly. The first sound of " + it[0] + " is " + it[1] + "." },
+         { t: "Both, depending on the speaker", fb: "Voicing is a property of the sound itself here, not of the speaker. The first sound of " + it[0] + " is " + it[1] + "." },
+         { t: "Neither; it is a vowel", fb: "A vowel comes after the first sound. The first sound of " + it[0] + " is a consonant, and it is " + it[1] + "." }]);
+    } },
+    { name: "Where is it made?", gen: function () {
+      var items = [["p", "Bilabial, both lips", "the lips close"], ["f", "Labiodental, lip on teeth", "the lower lip touches the top teeth"], ["t", "Alveolar, tongue at the ridge", "the tongue touches the ridge behind the teeth"], ["k", "Velar, tongue at the soft palate", "the back of the tongue touches the soft palate"], ["sh", "Postalveolar, just behind the ridge", "the tongue sits just behind the ridge"], ["th (think)", "Dental, tongue at the teeth", "the tongue touches the top teeth"], ["h", "Glottal, at the throat", "there is no block in the mouth at all"]];
+      var it = pick(items);
+      var wrongs = ["Bilabial, both lips", "Labiodental, lip on teeth", "Alveolar, tongue at the ridge", "Velar, tongue at the soft palate", "Postalveolar, just behind the ridge", "Dental, tongue at the teeth", "Glottal, at the throat"].filter(function (x) { return x !== it[1]; }).slice(0, 3).map(function (x) { return { t: x, fb: "Say it slowly and feel where the air is blocked. For /" + it[0] + "/, " + it[2] + "." }; });
+      return mc({ q: "Where is /" + it[0] + "/ made?", t: it[1], why: "For /" + it[0] + "/, " + it[2] + "." }, wrongs);
+    } },
+    { name: "Read the transcription", gen: function () {
+      var items = [["<i>knight</i>", "/naɪt/", "the <i>k</i> and <i>gh</i> are silent"], ["<i>though</i>", "/ðəʊ/", "the <i>gh</i> is silent and the vowel is long"], ["<i>ship</i>", "/ʃɪp/", "<i>sh</i> is one sound, /ʃ/"], ["<i>church</i>", "/tʃɜːtʃ/", "<i>ch</i> is one sound, /tʃ/"], ["<i>measure</i>", "/ˈmeʒə/", "the <i>s</i> here is /ʒ/, the sound in <i>vision</i>"], ["<i>psychology</i>", "/saɪˈkɒlədʒi/", "the <i>p</i> is silent and <i>ch</i> is /k/"]];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x[1] !== it[1]; }).slice(0, 3).map(function (x) { return { t: x[1], fb: "That transcription is for " + x[0] + ". In " + it[0] + ", " + it[2] + "." }; });
+      return mc({ q: "Which transcription matches " + it[0] + "?", t: it[1], why: "In " + it[0] + ", " + it[2] + "." }, wrongs);
+    } }
+  ] };
+
+  PRACTICE.l3 = { goal: "Name a consonant with its three labels and find its voicing partner.", types: [
+    { name: "Three labels", gen: function () {
+      var items = [["/p/", "Voiceless bilabial stop"], ["/b/", "Voiced bilabial stop"], ["/f/", "Voiceless labiodental fricative"], ["/v/", "Voiced labiodental fricative"], ["/s/", "Voiceless alveolar fricative"], ["/z/", "Voiced alveolar fricative"], ["/ʃ/", "Voiceless postalveolar fricative"], ["/ʒ/", "Voiced postalveolar fricative"], ["/tʃ/", "Voiceless postalveolar affricate"], ["/dʒ/", "Voiced postalveolar affricate"], ["/ŋ/", "Voiced velar nasal"], ["/l/", "Voiced alveolar approximant"]];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x[1] !== it[1]; }).slice(0, 3).map(function (x) { return { t: x[1], fb: "That describes " + x[0] + ". Read the three labels of " + it[0] + " one at a time: place, manner, voicing." }; });
+      return mc({ q: "Which description fits " + it[0] + "?", t: it[1], why: it[0] + " is " + it[1].toLowerCase() + "." }, wrongs);
+    } },
+    { name: "Find the partner", gen: function () {
+      var pairs = [["/p/", "/b/"], ["/t/", "/d/"], ["/k/", "/ɡ/"], ["/f/", "/v/"], ["/s/", "/z/"], ["/ʃ/", "/ʒ/"], ["/tʃ/", "/dʒ/"], ["/θ/", "/ð/"]];
+      var it = pick(pairs);
+      var all = [].concat.apply([], pairs);
+      var wrongs = all.filter(function (x) { return x !== it[0] && x !== it[1]; }).slice(0, 3).map(function (x) { return { t: x, fb: "That is a different sound. The partner of " + it[0] + " is made in the same place, the same way, with the opposite voicing." }; });
+      return mc({ q: "Which sound is the voicing partner of " + it[0] + "?", t: it[1], why: it[1] + " is made exactly like " + it[0] + ", but with the vocal folds buzzing." }, wrongs);
+    } }
+  ] };
+
+  PRACTICE.l4 = { goal: "Place a vowel by height and backness, and spot a moving vowel.", types: [
+    { name: "Which keyword?", gen: function () {
+      var items = [["<i>beat</i>", "FLEECE, /iː/", "high and front"], ["<i>bit</i>", "KIT, /ɪ/", "a little lower than FLEECE"], ["<i>bed</i>", "DRESS, /e/", "mid front"], ["<i>bat</i>", "TRAP, /æ/", "low and front"], ["<i>but</i>", "STRUT, /ʌ/", "low and central"], ["<i>boot</i>", "GOOSE, /uː/", "high, back, rounded"], ["<i>book</i>", "FOOT, /ʊ/", "a little lower than GOOSE"], ["<i>bird</i>", "NURSE, /ɜː/", "central and long"]];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x[1] !== it[1]; }).slice(0, 3).map(function (x) { return { t: x[1], fb: "That is the vowel in " + x[0] + ". The vowel in " + it[0] + " is " + it[2] + "." }; });
+      return mc({ q: "Which keyword set holds the vowel in " + it[0] + "?", t: it[1], why: "The vowel in " + it[0] + " is " + it[2] + "." }, wrongs);
+    } },
+    { name: "Still or moving?", gen: function () {
+      var items = [["<i>price</i>", "Diphthong, it moves", "it starts low and ends high"], ["<i>choice</i>", "Diphthong, it moves", "it starts open and ends towards <i>ee</i>"], ["<i>mouth</i>", "Diphthong, it moves", "it starts open and ends towards <i>oo</i>"], ["<i>face</i>", "Diphthong, it moves", "it starts mid and ends towards <i>ee</i>"], ["<i>goat</i>", "Diphthong, it moves", "it starts mid and ends towards <i>oo</i>"], ["<i>feet</i>", "Monophthong, it stays", "the tongue does not move"], ["<i>cat</i>", "Monophthong, it stays", "the tongue does not move"]];
+      var it = pick(items);
+      var other = it[1].indexOf("Diphthong") === 0 ? "Monophthong, it stays" : "Diphthong, it moves";
+      return mc({ q: "Is the vowel in " + it[0] + " a monophthong or a diphthong?", t: it[1], why: "In " + it[0] + ", " + it[2] + "." },
+        [{ t: other, fb: "Say the vowel slowly. In " + it[0] + ", " + it[2] + "." },
+         { t: "It depends on the speaker", fb: "This is a fixed property of the vowel in the accent being described: " + it[2] + "." },
+         { t: "It is a consonant, not a vowel", fb: "The vowel is the middle sound. It is " + (it[1].indexOf("Diphthong") === 0 ? "a diphthong" : "a monophthong") + "." }]);
+    } }
+  ] };
+})();
+
+(function () {
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function mc(correct, wrongs) {
+    var opts = [{ t: correct.t, fb: "" }].concat(wrongs.map(function (w) { return { t: w.t, fb: w.fb }; }));
+    for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp; }
+    var a = 0; for (var k = 0; k < opts.length; k++) if (opts[k].t === correct.t) a = k;
+    return { q: correct.q, opts: opts, a: a, why: correct.why || "" };
+  }
+
+  PRACTICE.l5 = { goal: "Read the three numbers of a sound, and use formants to place a vowel.", types: [
+    { name: "Three numbers", gen: function () {
+      var items = [
+        { q: "What does frequency measure?", a: "How fast the wave repeats, heard as pitch", why: "Frequency is cycles per second. The ear hears it as pitch." },
+        { q: "What does amplitude measure?", a: "How big the wave is, heard as loudness", why: "A bigger wave is heard as louder." },
+        { q: "What does duration measure?", a: "How long the sound lasts", why: "Duration is time, not pitch or loudness." },
+        { q: "What is the fundamental frequency?", a: "The rate at which the vocal folds vibrate", why: "It is the buzz rate of the folds, and it gives the pitch of the voice." },
+        { q: "What does voice onset time measure?", a: "The gap between a stop's release and the start of voicing", why: "That gap is what separates aspirated from unaspirated stops." },
+        { q: "What is a formant?", a: "A band of frequencies the mouth lets through strongly", why: "The mouth filters the buzz, and the strong bands place the vowel." }
+      ];
+      var it = pick(items);
+      var all = items.map(function (x) { return x.a; }).filter(function (x) { return x !== it.a; });
+      var wrongs = all.slice(0, 3).map(function (x) { return { t: x, fb: "That describes something else. " + it.why }; });
+      return mc({ q: it.q, t: it.a, why: it.why }, wrongs);
+    } },
+    { name: "Place the vowel", gen: function () {
+      var items = [["<i>beet</i>", "Low F1, high F2", "high and front"], ["<i>bat</i>", "High F1, high F2", "low and front"], ["<i>boot</i>", "Low F1, low F2", "high and back"], ["<i>father</i>", "High F1, low F2", "low and back"]];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x[1] !== it[1]; }).slice(0, 3).map(function (x) { return { t: x[1], fb: "That is the pattern for " + x[0] + ". In " + it[0] + " the tongue is " + it[2] + ", and F1 follows height while F2 follows frontness." }; });
+      return mc({ q: "Which formant pattern fits " + it[0] + "?", t: it[1], why: "The tongue is " + it[2] + ". Low F1 means high, high F1 means low; high F2 means front, low F2 means back." }, wrongs);
+    } }
+  ] };
+
+  PRACTICE.l6 = { goal: "Count syllables, find the stress, and tell an allowed cluster from a forbidden one.", types: [
+    { name: "Count the syllables", gen: function () {
+      var words = [["<i>cat</i>", "1"], ["<i>happy</i>", "2"], ["<i>banana</i>", "3"], ["<i>comfortable</i>", "3 or 4"], ["<i>strengths</i>", "1"], ["<i>photography</i>", "4"], ["<i>glimpsed</i>", "1"], ["<i>computer</i>", "3"], ["<i>beautiful</i>", "3"]];
+      var it = pick(words);
+      var wrongs = ["1", "2", "3", "4", "5"].filter(function (x) { return x !== it[1]; }).slice(0, 3).map(function (x) { return { t: x, fb: "Say it slowly and count the beats, not the letters. " + it[0] + " has " + it[1] + " syllable" + (it[1] === "1" ? "" : "s") + "." }; });
+      return mc({ q: "How many syllables are in " + it[0] + "?", t: it[1], why: it[0] + " has " + it[1] + " syllable" + (it[1] === "1" ? "" : "s") + ". Count the vowel beats, not the letters." }, wrongs);
+    } },
+    { name: "Where is the stress?", gen: function () {
+      var items = [["<i>photograph</i>", "First"], ["<i>photography</i>", "Second"], ["<i>photographic</i>", "Third"], ["<i>record</i> (noun)", "First"], ["<i>record</i> (verb)", "Second"], ["<i>computer</i>", "Second"], ["<i>banana</i>", "Second"], ["<i>beautiful</i>", "First"]];
+      var it = pick(items);
+      var wrongs = ["First", "Second", "Third", "Fourth"].filter(function (x) { return x !== it[1]; }).slice(0, 3).map(function (x) { return { t: x, fb: "Say it aloud and listen for the loud, long syllable. In " + it[0] + " the stress is on the " + it[1].toLowerCase() + " syllable." }; });
+      return mc({ q: "Which syllable is stressed in " + it[0] + "?", t: it[1], why: "In " + it[0] + " the stress falls on the " + it[1].toLowerCase() + " syllable. The other vowels weaken towards schwa." }, wrongs);
+    } },
+    { name: "Allowed or not?", gen: function () {
+      var items = [["<i>string</i>", "Allowed at the start", "English allows three consonants before the vowel here"], ["<i>nga</i>", "Not allowed at the start", "an English syllable cannot begin with /ŋ/"], ["<i>tlam</i>", "Not allowed at the start", "English words do not begin with /tl/"], ["<i>glimpsed</i>", "Allowed at the end", "English allows /mpst/ at the end of a syllable"], ["<i>pnome</i>", "Not allowed at the start", "English words do not begin with /pn/"], ["<i>desks</i>", "Allowed at the end", "/sks/ is a normal English ending"]];
+      var it = pick(items);
+      var other = it[1].indexOf("Allowed") === 0 ? "Not allowed" : "Allowed";
+      return mc({ q: "Is the consonant cluster in " + it[0] + " " + (it[1].indexOf("Allowed") === 0 ? "allowed or not allowed in English?" : "allowed or not allowed in English?") , t: it[1], why: "In " + it[0] + ", " + it[2] + "." },
+        [{ t: other, fb: "English phonotactics decide this, not the letters. In " + it[0] + ", " + it[2] + "." },
+         { t: "Allowed only in slow speech", fb: "Speed does not change what a language allows. In " + it[0] + ", " + it[2] + "." },
+         { t: "Allowed only in borrowed words", fb: "This is about the shape of English syllables. In " + it[0] + ", " + it[2] + "." }]);
+    } }
+  ] };
+
+  PRACTICE.l7 = { goal: "Read a melody, and tell stress-timed rhythm from tone.", types: [
+    { name: "What does the melody say?", gen: function () {
+      var items = [["<i>She has gone.</i> said with a falling voice", "Finished, nothing more to say", "a fall signals completion"], ["<i>She has gone?</i> said with a rising voice", "A question, asking for an answer", "a rise signals a question or an invitation to answer"], ["<i>She has gone…</i> said with a fall then a rise", "Something more is coming", "a fall-rise signals that the speaker has not finished"], ["<i>She has gone.</i> said flat", "Boredom or distance", "a flat voice often signals little interest"]];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x[1] !== it[1]; }).slice(0, 3).map(function (x) { return { t: x[1], fb: "That meaning fits a different melody. Here, " + it[2] + "." }; });
+      return mc({ q: "What does the speaker signal with " + it[0] + "?", t: it[1], why: "In this example, " + it[2] + "." }, wrongs);
+    } },
+    { name: "Rhythm and tone", gen: function () {
+      var items = [
+        { q: "Which description fits English rhythm?", a: "Stress-timed: strong syllables come at regular beats", why: "English squeezes weak syllables between the strong beats." },
+        { q: "Which description fits French or Spanish rhythm?", a: "Syllable-timed: each syllable gets similar length", why: "Those languages give each syllable about the same time." },
+        { q: "What is a tone language?", a: "A language where pitch changes the word itself", why: "In Mandarin or Yoruba, the pitch is part of the word." },
+        { q: "Does English use pitch to change the word?", a: "No, English uses pitch across the phrase", why: "In English the melody runs over the phrase, not inside the word." }
+      ];
+      var it = pick(items);
+      var all = items.map(function (x) { return x.a; }).filter(function (x) { return x !== it.a; });
+      return mc({ q: it.q, t: it.a, why: it.why }, all.slice(0, 3).map(function (x) { return { t: x, fb: "That describes a different system. " + it.why }; }));
+    } }
+  ] };
+
+  PRACTICE.l8 = { goal: "Use the minimal-pair test, and tell a phoneme from an allophone.", types: [
+    { name: "Which is a minimal pair?", gen: function () {
+      var items = [["<i>sip</i> / <i>zip</i>", "minimal", "one sound apart, same place, different meaning"], ["<i>bit</i> / <i>pit</i>", "minimal", "one sound apart, same place, different meaning"], ["<i>cat</i> / <i>cats</i>", "not minimal", "an extra sound is added"], ["<i>string</i> / <i>strong</i>", "not minimal", "two sounds differ"], ["<i>desk</i> / <i>desks</i>", "not minimal", "an extra sound is added"], ["<i>pin</i> / <i>spin</i>", "not minimal", "an extra sound is added at the front"]];
+      var it = pick(items);
+      var other = it[1] === "minimal" ? "not minimal" : "minimal";
+      return mc({ q: "Are " + it[0] + " a minimal pair?", t: it[1], why: "In " + it[0] + ", " + it[2] + "." },
+        [{ t: other, fb: "A minimal pair differs in exactly one sound, in the same place. In " + it[0] + ", " + it[2] + "." },
+         { t: "Only in fast speech", fb: "Speed does not change whether two words contrast. In " + it[0] + ", " + it[2] + "." },
+         { t: "Only in some accents", fb: "The question is about standard English here. In " + it[0] + ", " + it[2] + "." }]);
+    } },
+    { name: "Phoneme or allophone?", gen: function () {
+      var items = [
+        { q: "[pʰ] in <i>pin</i> and [p] in <i>spin</i>", a: "Allophones of one phoneme", why: "A puff at the start of a strong syllable, none after /s/. They never appear in the same place." },
+        { q: "/s/ in <i>sip</i> and /z/ in <i>zip</i>", a: "Two separate phonemes", why: "Swapping them makes a new word, so they contrast." },
+        { q: "/b/ in <i>bit</i> and /p/ in <i>pit</i>", a: "Two separate phonemes", why: "A minimal pair proves the contrast." },
+        { q: "[ɫ] in <i>feel</i> and [l] in <i>leaf</i>", a: "Allophones of one phoneme", why: "The dark <i>l</i> only appears at the end, the clear one only at the start. They never contrast." }
+      ];
+      var it = pick(items);
+      var other = it.a === "Allophones of one phoneme" ? "Two separate phonemes" : "Allophones of one phoneme";
+      return mc({ q: "What is the relation between " + it.q + "?", t: it.a, why: it.why },
+        [{ t: other, fb: "Ask the minimal-pair question: does swapping them make a new word? " + it.why },
+         { t: "Free variation", fb: "Free variation means either form can appear in the same place. " + it.why },
+         { t: "Two spellings of the same sound", fb: "This is about sounds, not spelling. " + it.why }]);
+    } },
+    { name: "Which brackets?", gen: function () {
+      var items = [["The idea of a sound, like the /t/ in English", "/ /", "slant brackets hold a phoneme, the idea of a sound"], ["One real pronunciation, like the puff of air in <i>top</i>", "[ ]", "square brackets hold a real pronunciation"], ["The stored form of a word before rules apply", "/ /", "the stored form is a phoneme sequence"], ["The sound as it actually comes out of a mouth", "[ ]", "that is a real pronunciation"]];
+      var it = pick(items);
+      var other = it[1] === "/ /" ? "[ ]" : "/ /";
+      return mc({ q: "Which brackets are used for: " + it[0] + "?", t: it[1], why: "Because " + it[2] + "." },
+        [{ t: other, fb: "That bracket is for the other thing. " + it[2] + "." },
+         { t: "Either; they mean the same", fb: "They are deliberately different. " + it[2] + "." },
+         { t: "Brackets are only used in writing", fb: "Brackets mark the difference between an idea and a real sound. " + it[2] + "." }]);
+    } }
+  ] };
+})();
+
+(function () {
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function mc(correct, wrongs) {
+    var opts = [{ t: correct.t, fb: "" }].concat(wrongs.map(function (w) { return { t: w.t, fb: w.fb }; }));
+    for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp; }
+    var a = 0; for (var k = 0; k < opts.length; k++) if (opts[k].t === correct.t) a = k;
+    return { q: correct.q, opts: opts, a: a, why: correct.why || "" };
+  }
+
+  PRACTICE.l9 = { goal: "Use features to separate sounds, and apply the plural rule to a new word.", types: [
+    { name: "Which feature?", gen: function () {
+      var items = [
+        { q: "/p/ and /b/", a: "Voicing: /b/ buzzes, /p/ does not", why: "The mouth does the same thing for both; only the vocal folds differ." },
+        { q: "/m/ and /b/", a: "Nasality: /m/ goes through the nose", why: "The lips close for both, but for /m/ the soft palate is down." },
+        { q: "/s/ and /t/", a: "Continuant: air keeps flowing for /s/", why: "/t/ blocks the air completely; /s/ lets it hiss through." },
+        { q: "/iː/ and /uː/", a: "Backness: /uː/ is made further back", why: "Both are high, but the tongue is front for /iː/ and back for /uː/." },
+        { q: "/p/ and /t/", a: "Place: the lips versus the ridge", why: "Both are voiceless stops; the block happens in a different place." }
+      ];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x.a !== it.a; }).slice(0, 3).map(function (x) { return { t: x.a, fb: "That feature separates a different pair. For " + it.q + ", " + it.why }; });
+      return mc({ q: "Which feature separates " + it.q + "?", t: it.a, why: it.why }, wrongs);
+    } },
+    { name: "Apply the plural rule", gen: function () {
+      var items = [["<i>cat</i>", "[s]", "the last sound /t/ has no buzz"], ["<i>dog</i>", "[z]", "the last sound /ɡ/ buzzes"], ["<i>bus</i>", "[ɪz]", "the last sound /s/ hisses, so a vowel is added first"], ["<i>church</i>", "[ɪz]", "the last sound /tʃ/ hisses, so a vowel is added first"], ["<i>book</i>", "[s]", "the last sound /k/ has no buzz"], ["<i>tree</i>", "[z]", "the last sound /iː/ buzzes"], ["<i>judge</i>", "[ɪz]", "the last sound /dʒ/ hisses, so a vowel is added first"]];
+      var it = pick(items);
+      var wrongs = ["[s]", "[z]", "[ɪz]", "[ɪs]"].filter(function (x) { return x !== it[1]; }).slice(0, 3).map(function (x) { return { t: x, fb: "Look at the last sound of the word, not the spelling. In " + it[0] + ", " + it[2] + "." }; });
+      return mc({ q: "How is the plural of " + it[0] + " pronounced?", t: it[1], why: "In " + it[0] + ", " + it[2] + "." }, wrongs);
+    } },
+    { name: "Which one belongs?", gen: function () {
+      var items = [
+        { q: "Which sound is a voiceless fricative?", a: "/f/", why: "/f/ is made by forcing air through a gap with no buzz." },
+        { q: "Which sound is a voiced stop?", a: "/d/", why: "/d/ blocks the air completely and the folds buzz." },
+        { q: "Which sound is a nasal?", a: "/n/", why: "Air goes out through the nose for /n/." },
+        { q: "Which sound is an affricate?", a: "/tʃ/", why: "/tʃ/ is a stop that opens into a hiss." }
+      ];
+      var it = pick(items);
+      var wrongs = ["/s/", "/k/", "/m/", "/tʃ/", "/f/", "/d/", "/n/", "/z/"].filter(function (x) { return x !== it.a; }).slice(0, 3).map(function (x) { return { t: x, fb: "That sound has a different set of features. " + it.why }; });
+      return mc({ q: it.q, t: it.a, why: it.why }, wrongs);
+    } }
+  ] };
+
+  PRACTICE.l10 = { goal: "Name the process that changes a sound in fast speech.", types: [
+    { name: "Name the process", gen: function () {
+      var items = [
+        { q: "<i>ten bikes</i> → [tem baɪks]", a: "Assimilation", why: "The <i>n</i> takes the lip position of the <i>b</i>." },
+        { q: "<i>next day</i> → the <i>t</i> disappears", a: "Elision", why: "A sound is dropped between two others." },
+        { q: "<i>warmth</i> → [wɔːmpθ]", a: "Epenthesis", why: "A <i>p</i> is inserted to make the group easier to say." },
+        { q: "<i>writer</i> → sounds like <i>rider</i> in American English", a: "Flapping", why: "<i>t</i> becomes a quick tap between vowels." },
+        { q: "<i>and</i> → [ən] in fast speech", a: "Reduction", why: "The unstressed vowel weakens to schwa." },
+        { q: "<i>cats</i> → [kæts] but <i>dogs</i> → [dɒɡz]", a: "Assimilation", why: "The plural copies the voicing of the last sound." }
+      ];
+      var it = pick(items);
+      var all = ["Assimilation", "Elision", "Epenthesis", "Flapping", "Reduction"];
+      return mc({ q: "Which process is at work in " + it.q + "?", t: it.a, why: it.why },
+        all.filter(function (x) { return x !== it.a; }).slice(0, 3).map(function (x) { return { t: x, fb: "That process does something else. In this example, " + it.why }; }));
+    } },
+    { name: "Predict the fast form", gen: function () {
+      var items = [["<i>handbag</i>", "[hæmbæɡ]", "the <i>d</i> becomes <i>b</i> before the <i>b</i>"], ["<i>input</i>", "[ɪmpʊt]", "the <i>n</i> becomes <i>m</i> before the <i>p</i>"], ["<i>comfortable</i>", "three syllables in fast speech", "the weak vowel in the middle is dropped"], ["<i>banana</i>", "the first and last vowels are schwa", "unstressed vowels weaken"]];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x[1] !== it[1]; }).slice(0, 3).map(function (x) { return { t: x[1], fb: "That is what happens to " + x[0] + ". In " + it[0] + ", " + it[2] + "." }; });
+      return mc({ q: "What happens to " + it[0] + " in fast speech?", t: it[1], why: "In " + it[0] + ", " + it[2] + "." }, wrongs);
+    } }
+  ] };
+
+  PRACTICE.l11 = { goal: "Separate letters from sounds, and explain a strange spelling.", types: [
+    { name: "Letters or sounds?", gen: function () {
+      var items = [["<i>knight</i>", "3 sounds, 6 letters", "the <i>k</i> and <i>gh</i> are silent"], ["<i>though</i>", "2 sounds, 6 letters", "the <i>gh</i> is silent and <i>ou</i> makes one vowel"], ["<i>thought</i>", "3 sounds, 7 letters", "<i>gh</i> adds nothing to the sound"], ["<i>box</i>", "4 sounds, 3 letters", "the <i>x</i> stands for two sounds, /k/ and /s/"], ["<i>psychology</i>", "8 sounds, 10 letters", "the <i>p</i> is silent and <i>ch</i> is one sound"], ["<i>church</i>", "3 sounds, 6 letters", "<i>ch</i> is one sound and appears twice"]];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x[1] !== it[1]; }).slice(0, 3).map(function (x) { return { t: x[1], fb: "That is the count for " + x[0] + ". In " + it[0] + ", " + it[2] + "." }; });
+      return mc({ q: "How many sounds and how many letters are in " + it[0] + "?", t: it[1], why: "In " + it[0] + ", " + it[2] + "." }, wrongs);
+    } },
+    { name: "Why is it spelled that way?", gen: function () {
+      var items = [
+        { q: "the <i>b</i> in <i>debt</i>", a: "It was put back from Latin, though nobody said it", why: "Scholars restored the Latin spelling in the Renaissance." },
+        { q: "the <i>gh</i> in <i>though</i> and <i>through</i>", a: "The sound changed after the spelling was fixed", why: "The letters once stood for a sound that later disappeared." },
+        { q: "the <i>ph</i> in <i>philosophy</i>", a: "It keeps the spelling of the Greek word it came from", why: "English borrowed the word and kept its letters." },
+        { q: "the <i>k</i> in <i>knight</i>", a: "It was pronounced long ago and then stopped being said", why: "The spelling stayed after the sound was lost." }
+      ];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x.a !== it.a; }).slice(0, 3).map(function (x) { return { t: x.a, fb: "That explains a different spelling. For " + it.q + ", " + it.why }; });
+      return mc({ q: "Why do we write " + it.q + "?", t: it.a, why: it.why }, wrongs);
+    } },
+    { name: "Which word explains it?", gen: function () {
+      var items = [["the <i>g</i> in <i>sign</i>", "<i>signal</i>", "the <i>g</i> is said in the related word"], ["the <i>c</i> in <i>magic</i>", "<i>magician</i>", "the <i>c</i> is said as /ʃ/ in the related word"], ["the <i>n</i> in <i>autumn</i>", "<i>autumnal</i>", "the <i>n</i> is said in the related word"], ["the <i>e</i> in <i>please</i>", "<i>pleasant</i>", "the vowel is short in the related word"]];
+      var it = pick(items);
+      var wrongs = items.filter(function (x) { return x[1] !== it[1]; }).slice(0, 3).map(function (x) { return { t: x[1], fb: "That word explains " + x[0] + ", not " + it[0] + "." }; });
+      return mc({ q: "Which related word explains " + it[0] + "?", t: it[1], why: "For " + it[0] + ", the related word is " + it[1] + ": " + it[2] + "." }, wrongs);
+    } }
+  ] };
+})();
+
 (function () {
   var LS = "ling1.v1";
   var state = load();
+  window.__state = state;
   var el = function (id) { return document.getElementById(id); };
 
   function load() {
-    var d = { done: {}, scores: {}, certs: {}, name: "" };
+    var d = { done: {}, scores: {}, certs: {}, name: "", practice: {} };
     try { var raw = localStorage.getItem(LS); if (raw) { var p = JSON.parse(raw); for (var k in p) d[k] = p[k]; } } catch (e) {}
     return d;
   }
@@ -536,11 +850,12 @@ COURSE.modules[0].quiz = {
     h += '<h2 class="sect">Modules</h2><ul class="mods">';
     COURSE.modules.forEach(function (x) {
       var isDone = modDone(x.id), soon = x.status !== "ready";
-      h += '<li class="mod ' + (soon ? "soon" : "") + '">' +
-        '<a href="' + (soon ? "#/soon/" + x.id : "#/m/" + x.id) + '">' +
+      var locked = x.id > 1 && !modDone(x.id - 1);
+      h += '<li class="mod ' + (soon ? "soon" : "") + (locked ? " locked" : "") + '">' +
+        '<a href="' + (soon || locked ? "#/soon/" + x.id : "#/m/" + x.id) + '">' +
         '<span class="num">' + x.id + '</span>' +
-        '<span class="mtxt"><strong>' + x.title + '</strong><em>' + x.tag + '</em></span>' +
-        '<span class="tick ' + (isDone ? "on" : "") + '">' + (isDone ? "&#10003;" : soon ? "v2" : "&#8250;") + '</span></a></li>';
+        '<span class="mtxt"><strong>' + x.title + '</strong><em>' + (locked ? "Locked: pass module " + (x.id - 1) + " first" : x.tag) + '</em></span>' +
+        '<span class="tick ' + (isDone ? "on" : "") + '">' + (isDone ? "&#10003;" : locked ? "&#128274;" : soon ? "v2" : "&#8250;") + '</span></a></li>';
     });
     h += '</ul>';
     h += '<div class="row2"><a class="btn ghost" href="#/cert">Certificate</a><a class="btn ghost" href="#/verify">Verify a code</a></div>';
@@ -552,8 +867,10 @@ COURSE.modules[0].quiz = {
     var x = null;
     COURSE.modules.forEach(function (m) { if (m.id === id) x = m; });
     if (!x) return home();
+    var locked = x.id > 1 && !modDone(x.id - 1);
     var h = '<div class="wrap">' + header("Module " + x.id, "#/") + '<h1>' + x.title + '</h1><p class="lede">' + x.tag + '</p>' +
-      '<div class="notice">This module is planned for v2. Module 1 is complete and playable now.</div>' +
+      (locked ? '<div class="notice"><b>Locked.</b> To open this module you have to pass module ' + (x.id - 1) + ': its practice and its quiz. There is no way round it.<br><a href="#/m/' + (x.id - 1) + '">Go to module ' + (x.id - 1) + '</a></div>'
+              : '<div class="notice">This module is planned for v2. Module 1 is complete and playable now.</div>') +
       '<h2 class="sect">Planned lessons</h2><ol class="plain">';
     (x.outline || []).forEach(function (l) { h += '<li>' + l + '</li>'; });
     h += '</ol><a class="btn primary" href="#/m/1">Go to module 1</a></div>';
@@ -601,18 +918,106 @@ COURSE.modules[0].quiz = {
     }
     h += '<div class="check"><b>Check yourself</b><p>' + l.check.q + '</p><button class="btn small" data-reveal>Show answer</button><div class="ans" hidden>' + l.check.a + '</div></div>';
     h += '<div class="key one"><b>One line to remember</b><p>' + l.takeaway + '</p></div>';
+    var ps = practiceState(l.id);
+    h += '<div class="practicebox"><b>Practice</b><p>' + PRACTICE[l.id].goal + '</p><p class="small">' + (ps.done ? "Passed. This lesson counts as finished." : "Pass all " + PRACTICE[l.id].types.length + " exercise types to finish this lesson.") + '</p><a class="btn primary wide" href="#/p/' + l.id + '">' + (ps.done ? "Practice again" : "Start the practice") + '</a></div>';
     h += '</article><div class="row2">';
     h += l.n > 1 ? '<a class="btn ghost" href="#/l/' + m.lessons[l.n - 2].id + '">&larr; Previous</a>' : '<span></span>';
     h += l.n < m.lessons.length ? '<a class="btn primary" href="#/l/' + m.lessons[l.n].id + '">Next lesson</a>' : '<a class="btn primary" href="#/q/1">Module quiz</a>';
-    h += '</div><button class="btn done wide" data-done="' + l.id + '">' + (state.done[l.id] ? "&#10003; Lesson finished" : "Mark lesson as finished") + '</button></div>';
+    h += '</div></div>';
     view(h);
     var rv = document.querySelector("[data-reveal]");
     if (rv) rv.onclick = function () { var a = document.querySelector(".ans"); a.hidden = !a.hidden; rv.textContent = a.hidden ? "Show answer" : "Hide answer"; };
-    var dn = document.querySelector("[data-done]");
-    if (dn) dn.onclick = function () {
-      state.done[l.id] = !state.done[l.id]; save();
-      dn.innerHTML = state.done[l.id] ? "&#10003; Lesson finished" : "Mark lesson as finished";
-    };
+  }
+
+  var pr = { lid: null, ti: 0, streak: 0, item: null, lastKey: "" };
+  var STREAK = 3;
+
+  function practiceState(lid) {
+    if (!state.practice) state.practice = {};
+    if (!state.practice[lid]) state.practice[lid] = { ti: 0, streak: 0, done: false };
+    return state.practice[lid];
+  }
+
+  function newItem(lid, ti) {
+    var t = PRACTICE[lid].types[ti], it, key, guard = 0;
+    do {
+      it = t.gen();
+      key = it.q + "|" + it.opts.map(function (o) { return o.t; }).join("|");
+      guard++;
+    } while (key === pr.lastKey && guard < 12);
+    pr.lastKey = key;
+    return it;
+  }
+
+  function practiceView(lid) {
+    var l = null;
+    mod().lessons.forEach(function (x) { if (x.id === lid) l = x; });
+    if (!l || !PRACTICE[lid]) return moduleView(1);
+    var ps = practiceState(lid);
+    if (ps.done) return practiceDone(lid, true);
+    pr.lid = lid; pr.ti = ps.ti; pr.streak = ps.streak;
+    pr.item = newItem(lid, ps.ti);
+    window.__pr = pr;
+    renderPractice(l);
+  }
+
+  function renderPractice(l) {
+    var ps = practiceState(l.id), P = PRACTICE[l.id], t = P.types[pr.ti], it = pr.item;
+    var dots = "";
+    for (var i = 0; i < P.types.length; i++) {
+      dots += '<span class="dot' + (i < pr.ti ? " on" : i === pr.ti ? " cur" : "") + '"></span>';
+    }
+    var h = '<div class="wrap">' + header(l.title, "#/l/" + l.id) +
+      '<div class="qtop"><span>' + t.name + '</span><span>' + pr.streak + ' of ' + STREAK + ' in a row</span></div>' +
+      '<div class="dots">' + dots + '</div>' +
+      '<h2 class="q">' + it.q + '</h2><div class="opts">';
+    it.opts.forEach(function (o, k) {
+      h += '<button class="opt" data-k="' + k + '"><span class="ok">' + String.fromCharCode(65 + k) + '</span><span>' + o.t + '</span></button>';
+    });
+    h += '</div><div id="fb"></div></div>';
+    view(h);
+    var btns = document.querySelectorAll(".opt");
+    for (var j = 0; j < btns.length; j++) btns[j].onclick = function () { practiceAnswer(parseInt(this.getAttribute("data-k"), 10), btns, l); };
+  }
+
+  function practiceAnswer(k, btns, l) {
+    var it = pr.item, ok = k === it.a, chosen = it.opts[k];
+    for (var i = 0; i < btns.length; i++) { btns[i].disabled = true; if (i === it.a) btns[i].classList.add("right"); }
+    if (!ok) btns[k].classList.add("wrong");
+    var fb = el("fb"), msg;
+    if (ok) {
+      pr.streak++;
+      msg = '<div class="fb good"><b>Correct</b><p>' + (it.why || "") + '</p></div>';
+    } else {
+      pr.streak = 0;
+      msg = '<div class="fb bad"><b>Not this one</b><p>' + (chosen.fb || "") + '</p><p><b>The answer:</b> ' + it.opts[it.a].t + '. ' + (it.why || "") + '</p></div>';
+    }
+    var ps = practiceState(l.id);
+    ps.streak = pr.streak;
+    var finished = false;
+    if (ok && pr.streak >= STREAK) {
+      pr.ti++; pr.streak = 0; ps.ti = pr.ti; ps.streak = 0;
+      if (pr.ti >= PRACTICE[l.id].types.length) { ps.done = true; state.done[l.id] = true; finished = true; }
+    }
+    save();
+    fb.innerHTML = msg + (finished ? '<a class="btn primary wide" href="#/pdone/' + l.id + '">Finish</a>'
+      : '<button class="btn primary wide" id="nx">' + (ok ? (pr.streak === 0 ? "Next exercise type" : "Next exercise") : "Try a similar one") + '</button>');
+    if (!finished) {
+      el("nx").onclick = function () { pr.item = newItem(l.id, pr.ti); window.__pr = pr; renderPractice(l); };
+    }
+  }
+
+  function practiceDone(lid, again) {
+    var l = null;
+    mod().lessons.forEach(function (x) { if (x.id === lid) l = x; });
+    var n = l.n, next = mod().lessons[n] || null;
+    var h = '<div class="wrap">' + header(l.title, "#/l/" + lid) +
+      '<div class="score pass"><b>&#10003;</b><span>Practice passed</span></div>' +
+      '<p class="center">Every exercise type in this lesson is done. The lesson counts as finished.</p>' +
+      (next ? '<a class="btn primary wide" href="#/l/' + next.id + '">Next lesson: ' + next.title + '</a>' : '<a class="btn primary wide" href="#/q/1">Module quiz</a>') +
+      '<a class="btn ghost wide" href="#/l/' + lid + '">Back to the lesson</a>' +
+      '<a class="btn ghost wide" href="#/p/' + lid + '">Practice again</a></div>';
+    view(h);
   }
 
   function glossaryView() {
@@ -727,6 +1132,8 @@ COURSE.modules[0].quiz = {
     if (h[0] === "l") return lessonView(h[1]);
     if (h[0] === "q") return quizView(parseInt(h[1], 10));
     if (h[0] === "g") return glossaryView();
+    if (h[0] === "p") return practiceView(h[1]);
+    if (h[0] === "pdone") return practiceDone(h[1]);
     if (h[0] === "cert") return certView(parseInt(h[1], 10) || 1);
     if (h[0] === "verify") return verifyView();
     return home();
