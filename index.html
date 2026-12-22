@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ec">
+<title>Linguistics I — an interactive course</title>
+<meta name="description" content="An interactive, university-level introduction to linguistics: sounds, words, sentences, meaning. Module 1 complete, certificate at the end.">
+<style>
+:root{
+  --paper:#f7f4ec; --ink:#16213a; --muted:#5b6478; --line:#e2ddcf;
+  --card:#fffdf8; --accent:#1f4e79; --accent2:#c8553d; --gold:#b8892b;
+  --good:#1e7a4f; --bad:#a8322a; --shadow:0 2px 10px rgba(22,33,58,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 48px}
+a{color:var(--accent);text-decoration:none}
+.top{display:flex;align-items:center;gap:12px;padding:18px 0 10px}
+.top .back{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ink)}
+.top .brand{font-weight:700;letter-spacing:.02em}
+.top .sub{font-size:12.5px;color:var(--muted)}
+.top .home{margin-left:auto;font-size:14px;color:var(--muted)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.18;margin:14px 0 8px;letter-spacing:-.01em}
+h2.sect{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:28px 0 10px}
+.lede{color:var(--muted);margin:0 0 18px}
+.hero{display:flex;gap:18px;align-items:center;margin:18px 0 8px}
+.hero h1{margin:0 0 6px}
+.hero p{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.ring{--p:0;width:86px;height:86px;border-radius:50%;flex:0 0 86px;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%), #e6e1d3 0);position:relative}
+.ring::after{content:"";position:absolute;inset:7px;background:var(--paper);border-radius:50%}
+.ring span{position:relative;z-index:2;font-weight:700;font-size:22px}
+.ring small{font-size:12px;color:var(--muted);font-weight:600}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:600;
+  text-align:center;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.wide{display:block;width:100%;margin-top:12px}
+.btn.small{padding:9px 14px;font-size:14px;background:var(--ink);color:#fff}
+.btn.done{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.mods{list-style:none;padding:0;margin:0}
+.mod a{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:14px 14px;margin-bottom:9px;box-shadow:var(--shadow);color:var(--ink)}
+.mod .num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#eef1f6;color:var(--accent);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.mod .mtxt{display:flex;flex-direction:column;flex:1}
+.mod .mtxt strong{font-size:16px}
+.mod .mtxt em{font-style:normal;font-size:13px;color:var(--muted)}
+.mod .tick{font-size:14px;color:#b9b2a2;font-weight:700;min-width:22px;text-align:right}
+.mod .tick.on{color:var(--good)}
+.mod.soon a{opacity:.72}
+.mod.soon .mtxt strong{font-weight:600}
+.lessons{list-style:none;padding:0;margin:0 0 18px}
+.lessons a{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:13px 14px;margin-bottom:8px;box-shadow:var(--shadow);color:var(--ink)}
+.lessons .ln{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:#eef1f6;color:var(--accent);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lessons .lt{flex:1;font-size:15.5px;line-height:1.3}
+.lessons .tick{color:#b9b2a2;font-weight:700}
+.lessons .tick.on{color:var(--good)}
+.bar{height:7px;background:#e6e1d3;border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar.thin{height:5px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pill{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:#e8eef5;border-radius:99px;padding:5px 11px;font-weight:700}
+.lesson{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.62}
+.lesson p{margin:0 0 16px}
+.lesson h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;letter-spacing:.02em;margin:26px 0 8px;color:var(--accent)}
+h1.lh{font-size:26px;margin-bottom:6px}
+.ex{list-style:none;padding:14px 16px;margin:0 0 18px;background:#fffdf8;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-size:16px}
+.ex li{margin:0 0 6px}
+.ex li:last-child{margin:0}
+.key,.tip{border-radius:12px;padding:13px 15px;margin:0 0 18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45}
+.key{background:#eef3f8;border:1px solid #d8e2ec}
+.key.one{background:#f3efe4;border-color:#e6dcc4}
+.tip{background:#fdf1ed;border:1px solid #f3d9d1}
+.key b,.tip b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:4px}
+.tip b{color:var(--accent2)}
+.key p,.tip p{margin:0;font-family:inherit;font-size:15px}
+.terms{margin:0 0 18px}
+.terms dt{font-weight:700;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;margin-top:10px}
+.terms dd{margin:2px 0 0;color:var(--muted);font-size:15px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.check{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:0 0 18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15.5px}
+.check b{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.check p{margin:6px 0 12px}
+.ans{margin-top:12px;padding:12px 14px;background:#f4f6f1;border-radius:10px;font-size:15px;line-height:1.5}
+.row2{display:flex;gap:10px;margin:6px 0 0}
+.row2 .btn{flex:1}
+.plain{list-style:none;padding:0;margin:0 0 18px}
+.plain li{background:var(--card);border-radius:10px;padding:11px 13px;margin-bottom:7px;box-shadow:var(--shadow);font-size:15px}
+.res li{font-size:14.5px;display:flex;gap:8px}
+.res li.y{color:var(--good)}
+.res li.n{color:var(--bad)}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+h2.q{font-family:Georgia,serif;font-size:22px;line-height:1.3;margin:16px 0 18px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;font-size:16px;font-family:inherit;color:var(--ink);cursor:pointer;line-height:1.35}
+.opt .ok{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#eef1f6;color:var(--accent);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt.right{border-color:var(--good);background:#eef7f1}
+.opt.right .ok{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#fbeeec}
+.opt.wrong .ok{background:var(--bad);color:#fff}
+.opt:disabled{opacity:1;cursor:default}
+.fb{border-radius:13px;padding:14px;margin:16px 0;font-size:15px;line-height:1.5}
+.fb b{display:block;margin-bottom:4px}
+.fb p{margin:0}
+.fb.good{background:#eef7f1;border:1px solid #cfe6d8}
+.fb.bad{background:#fbeeec;border:1px solid #f0d3ce}
+.score{display:flex;flex-direction:column;align-items:center;padding:22px;border-radius:16px;margin:10px 0 14px;background:var(--card);box-shadow:var(--shadow)}
+.score b{font-size:44px;font-family:Georgia,serif;line-height:1}
+.score span{font-size:14px;color:var(--muted);margin-top:4px}
+.score.pass b{color:var(--good)}
+.score.fail b{color:var(--bad)}
+.notice{background:#fdf1ed;border:1px solid #f3d9d1;border-radius:12px;padding:13px 15px;margin:14px 0;font-size:15px}
+.field{display:block;margin:14px 0;font-size:13px;color:var(--muted);font-weight:600}
+.field input{display:block;width:100%;margin-top:6px;padding:13px 14px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px}
+.small{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center}
+.cert{background:#fffdf8;border:1px solid #e6dcc4;border-radius:16px;padding:26px 20px;margin:14px 0 18px;text-align:center;
+  box-shadow:var(--shadow);position:relative}
+.cert::before{content:"";position:absolute;inset:8px;border:1px solid #ece2c9;border-radius:11px;pointer-events:none}
+.cseal{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.csmall{font-size:13.5px;color:var(--muted);margin:14px 0 4px}
+h1.cname{font-size:30px;margin:2px 0 0;letter-spacing:.01em}
+h2.cmod{font-size:20px;margin:4px 0 0;color:var(--accent)}
+.cfoot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:14px;border-top:1px solid #ece2c9;text-align:left;font-size:12.5px}
+.cfoot span{display:block;color:var(--muted);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.cfoot b{font-size:13px}
+.cfoot b.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.02em}
+.csig{margin-top:16px;font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:14px}
+@media print{
+  body{background:#fff}
+  .top,.btn,.field,footer,.small,.certwrap .lede{display:none!important}
+  .cert{box-shadow:none;border-color:#c9b98d;margin:0}
+  .wrap{padding:0}
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.COURSE = {
+  title: "Linguistics I",
+  subtitle: "Sounds, words, sentences, meaning. An interactive course for an English teacher, one module a week for twelve weeks.",
+  owner: "Nabil Rkiki",
+  version: "v1",
+  modules: [
+    { id: 1, title: "Phonetics and Phonology", tag: "The sounds of language", status: "ready" },
+    { id: 2, title: "Morphology", tag: "How words are built", status: "soon", outline: ["Morphemes and allomorphs", "Roots, stems, affixes", "Inflection versus derivation", "Word formation: compounding, conversion, clipping, blending", "English inflection: -s, -ed, -ing, -er, -est"] },
+    { id: 3, title: "Syntax", tag: "How sentences are built", status: "soon", outline: ["Constituency and phrase structure", "Heads, complements, adjuncts", "Verb phrases and argument structure", "Movement and questions", "Sentence types and coordination"] },
+    { id: 4, title: "Semantics", tag: "Meaning in language", status: "soon", outline: ["Sense, reference and denotation", "Lexical relations: synonymy, antonymy, hyponymy", "Compositionality", "Quantifiers and scope", "Ambiguity and entailment"] },
+    { id: 5, title: "Pragmatics", tag: "Meaning in use", status: "soon", outline: ["Speech acts", "Gricean maxims and implicature", "Presupposition", "Deixis", "Politeness and face"] },
+    { id: 6, title: "Sociolinguistics", tag: "Language and society", status: "soon", outline: ["Variation and variables", "Dialect, accent and register", "Standard and prestige", "Code-switching and diglossia", "Language, gender and identity"] },
+    { id: 7, title: "Psycholinguistics and Acquisition", tag: "Language and mind", status: "soon", outline: ["Language and the brain", "Speech perception and production", "First language acquisition stages", "Bilingualism and second language acquisition", "Errors, interlanguage and transfer"] },
+    { id: 8, title: "Historical Linguistics", tag: "Language change and reconstruction, with English as a case study", status: "soon", outline: ["Why languages change", "Sound change and the comparative method", "Cognates and language families", "Borrowing and contact", "Case study: Old, Middle and Modern English", "The Great Vowel Shift and after"] },
+    { id: 9, title: "Universals and Typology", tag: "What languages have in common", status: "soon", outline: ["Universals and implicational hierarchies", "Word order typology", "Morphological typology", "Markedness", "Sign languages and modality"] },
+    { id: 10, title: "Writing Systems", tag: "Speech made visible", status: "soon", outline: ["Logographic, syllabic and alphabetic systems", "The Roman alphabet and its gaps", "Orthography and standardisation", "Spelling and morphology", "Reading and writing in a second language"] },
+    { id: 11, title: "Discourse and Text", tag: "Language beyond the sentence", status: "soon", outline: ["Cohesion and coherence", "Conversation analysis: turns and repair", "Genres and text types", "Spoken versus written grammar", "Critical discourse analysis"] },
+    { id: 12, title: "Applied Linguistics", tag: "Using linguistics: corpus, fieldwork, teaching, testing", status: "soon", outline: ["Corpus linguistics and frequency", "Fieldwork and transcription", "Language teaching applications", "Testing and assessment", "Research design in linguistics"] }
+  ]
+};
+
+COURSE.modules[0].lessons = [
+{
+  id: "l1", n: 1, title: "Orientation: what linguistics studies",
+  kicker: "Lesson 1",
+  blocks: [
+    { t: "p", v: "Linguistics is the study of language as a system: what sounds, words and sentences are made of, how they combine, what they mean, and how people use them. It is not the study of a list of rules to obey, and it is not grammar-checking." },
+    { t: "h", v: "Descriptive, not prescriptive" },
+    { t: "p", v: "A prescriptive approach tells people how they should speak. A descriptive approach records how people actually speak and then explains the pattern. Linguistics is descriptive. When a speaker says <i>aks</i> instead of <i>ask</i>, a linguist asks where that form comes from and who uses it, not whether it is allowed. The same sound change produced both <i>ask</i> and <i>aks</i>; the second is older in some dialects." },
+    { t: "key", v: "Descriptive: what speakers do. Prescriptive: what someone thinks they should do. Only the first is evidence about language." },
+    { t: "h", v: "Competence and performance" },
+    { t: "p", v: "Chomsky separated what a speaker knows about their language (competence) from what they actually produce in a given moment (performance). You can know perfectly well that a sentence is grammatical and still stumble over it, lose your thread, or mispronounce a word when you are tired. Performance is noisy; competence is the system underneath." },
+    { t: "h", v: "The levels of analysis" },
+    { t: "p", v: "Most introductory courses move through the same ladder. Phonetics studies the physical sounds. Phonology studies how those sounds pattern in a particular language. Morphology studies word structure. Syntax studies sentence structure. Semantics studies literal meaning. Pragmatics studies meaning in use. Sociolinguistics studies language and society. Each level is a different question about the same utterance." },
+    { t: "ex", v: ["The cat sat on the mat.", "Phonetics: what are the actual sounds, and how are they made?", "Phonology: which sounds can appear together in English, and which contrast?", "Morphology: cat, sat, mat are single morphemes; the is a morpheme.", "Syntax: the cat is the subject; on the mat is a prepositional phrase.", "Semantics: the sentence is true if a particular cat is on a particular mat.", "Pragmatics: said in a certain tone, it could mean 'sit down'."] },
+    { t: "h", v: "Phonetics and phonology are not the same thing" },
+    { t: "p", v: "Phonetics is about the sound itself: how the tongue, lips and vocal folds produce it, and what the wave looks like. Phonology is about the sound's job in a language: whether it distinguishes words, where it may appear, and how it changes next to other sounds. The same physical sound can be a phoneme in one language and a variant of something else in another." },
+    { t: "tip", v: "For teaching: when a student's pronunciation is 'wrong', decide first whether it is a phonetic problem (they cannot make the sound) or a phonological one (they make it, but not in the right places). The fix is different." }
+  ],
+  terms: [
+    { t: "Descriptive", d: "Describing how language is actually used." },
+    { t: "Prescriptive", d: "Stating how language ought to be used." },
+    { t: "Competence", d: "The speaker's underlying knowledge of the language." },
+    { t: "Performance", d: "Actual language produced in a specific situation." }
+  ],
+  check: { q: "A colleague says: 'My students keep saying <i>he go</i>, which is just wrong.' Give the descriptive version of that observation in one sentence.", a: "Descriptively: many learners omit the third-person -s at an early stage, which is a regular pattern in interlanguage, not a random error. The observation is about a stage of acquisition, not about permission." },
+  takeaway: "Linguistics describes the system behind speech; phonetics and phonology are its first two levels."
+},
+{
+  id: "l2", n: 2, title: "Making sounds: the vocal tract and the IPA",
+  kicker: "Lesson 2",
+  blocks: [
+    { t: "p", v: "Almost all English speech starts with air pushed out of the lungs. The airstream passes through the larynx, where the vocal folds can vibrate or stay apart, and then through the mouth or nose, where the tongue and lips shape it. Every speech sound is a description of what happened along that path." },
+    { t: "h", v: "Voiced and voiceless" },
+    { t: "p", v: "When the vocal folds vibrate, the sound is voiced. When they are held apart and air passes freely, it is voiceless. Put two fingers on your throat and say a long <i>sss</i>, then a long <i>zzz</i>. The buzz on the second one is voicing. That single difference separates <i>sip</i> and <i>zip</i>, <i>fan</i> and <i>van</i>, <i>price</i> and <i>prize</i>." },
+    { t: "h", v: "The articulators" },
+    { t: "p", v: "Sounds are shaped by a moving part meeting a fixed part. The active articulators are the lower lip and the tongue, which is divided into tip, blade, front, back and root. The passive articulators are the upper lip, the teeth, the alveolar ridge behind the teeth, the hard palate, the soft palate (velum) and the back wall of the throat. The velum also decides the route: lowered, air escapes through the nose and the sound is nasal." },
+    { t: "ex", v: ["Bilabial: both lips. <i>p, b, m</i>", "Labiodental: lower lip on upper teeth. <i>f, v</i>", "Dental: tongue tip at the teeth. <i>th</i> in <i>think</i>, <i>this</i>", "Alveolar: tongue tip at the ridge. <i>t, d, s, z, n, l</i>", "Postalveolar: just behind the ridge. <i>sh, zh</i> in <i>ship</i>, <i>measure</i>", "Velar: tongue back at the soft palate. <i>k, g, ng</i>", "Glottal: at the vocal folds. <i>h</i>, and the glottal stop in some <i>t</i>s"] },
+    { t: "h", v: "Why we need the IPA" },
+    { t: "p", v: "English spelling is not a reliable guide to sound. <i>Though</i>, <i>through</i>, <i>tough</i> and <i>thought</i> share four letters and have four different vowels; <i>philosophy</i> starts with the sound of <i>f</i>. The International Phonetic Alphabet gives one symbol per sound, for every language, so a transcription can be read aloud by anyone who knows the chart." },
+    { t: "key", v: "Slant brackets / / enclose a phoneme, the abstract unit. Square brackets [ ] enclose an actual pronunciation, a phone. /t/ is the idea of t; [tʰ] is one way of saying it." },
+    { t: "tip", v: "A mirror and a finger on the throat teach more about articulation in two minutes than a diagram does in ten. Ask students to find where the tongue touches for <i>t</i> and then for <i>k</i>." }
+  ],
+  terms: [
+    { t: "Voicing", d: "Vibration of the vocal folds during a sound." },
+    { t: "Velum", d: "The soft palate; lowered it lets air into the nose." },
+    { t: "IPA", d: "International Phonetic Alphabet, one symbol per speech sound." },
+    { t: "Phone", d: "A single actual speech sound, written in square brackets." }
+  ],
+  check: { q: "Say <i>m</i> and then <i>b</i>. Both are bilabial. What is the difference in the vocal tract?", a: "For <i>m</i> the velum is lowered, so air flows through the nose; for <i>b</i> the velum is raised and the air is blocked at the lips, then released. Both are voiced." },
+  takeaway: "Every sound is a recipe: airstream, voicing, place and manner."
+}
+
+,{
+  id: "l3a", n: 3, title: "Acoustic phonetics: what the sound wave shows",
+  kicker: "Lesson 3",
+  blocks: [
+    { t: "p", v: "Everything so far has described how sounds are made. Acoustic phonetics describes what actually travels through the air: a pressure wave. A microphone turns that wave into a signal, and software turns the signal into pictures you can measure. Those pictures are the difference between describing a sound and proving it." },
+    { t: "h", v: "Three numbers describe any wave" },
+    { t: "p", v: "Frequency is how many times the wave repeats per second, measured in hertz. In speech it is heard as pitch, and the rate of vocal fold vibration is the fundamental frequency, about 100 to 150 Hz for a typical adult male voice and 180 to 250 Hz for a typical adult female voice. Amplitude is the size of the wave, heard as loudness. Duration is how long it lasts." },
+    { t: "p", v: "Voiced sounds have a regular, repeating wave because the vocal folds open and close at a steady rate. Voiceless sounds such as /s/ or /f/ have an irregular, noisy wave: turbulence, no clear period." },
+    { t: "h", v: "Formants: the fingerprint of a vowel" },
+    { t: "p", v: "The shape of the mouth filters the buzz from the larynx and lets some frequency bands through more strongly than others. Those bands are the formants. The first two do most of the work: F1 rises as the tongue lowers, and F2 rises as the tongue moves forward. That gives a measurable map of the vowel space." },
+    { t: "ex", v: ["/iː/ as in <i>beet</i>: low F1, high F2 — high and front", "/æ/ as in <i>bat</i>: high F1, high F2 — low and front", "/uː/ as in <i>boot</i>: low F1, low F2 — high and back", "/ɑː/ as in <i>father</i>: high F1, low F2 — low and back"] },
+    { t: "h", v: "Stops and voice onset time" },
+    { t: "p", v: "A stop on a spectrogram shows a silent gap while the mouth is closed, then a burst of noise at the release. What separates <i>pie</i> from <i>spy</i> is not the burst but the timing: voice onset time, the delay between the release and the start of voicing. Aspirated [pʰ] has a long delay, unaspirated [p] a short one, and a fully voiced [b] starts voicing before the release. Voice onset time is the physical measurement behind the phonological contrast in lesson 7." },
+    { t: "key", v: "Acoustics turns impressions into measurements. 'That vowel sounds too high' becomes 'F1 is 100 Hz lower than the target', which a learner can act on." },
+    { t: "tip", v: "Free software such as Praat shows a learner their own vowel on a chart next to a model. Seeing the dot move is often faster than hearing the difference." }
+  ],
+  terms: [
+    { t: "Fundamental frequency", d: "The rate of vocal fold vibration, heard as pitch." },
+    { t: "Formant", d: "A frequency band amplified by the shape of the vocal tract; F1 and F2 locate a vowel." },
+    { t: "Voice onset time", d: "The delay between a stop's release and the start of voicing." },
+    { t: "Spectrogram", d: "A picture of frequency against time, with darkness showing intensity." }
+  ],
+  check: { q: "Two vowels differ mainly in F2. Which articulatory difference does that suggest?", a: "F2 tracks frontness: a higher F2 means a fronter tongue position, a lower F2 a backer one. The two vowels differ mainly in how far forward the tongue is." },
+  takeaway: "Acoustics gives phonetics its measurements: frequency, formants and voice onset time."
+},
+{
+  id: "l3", n: 3, title: "Consonants: place, manner, voicing",
+  kicker: "Lesson 3",
+  blocks: [
+    { t: "p", v: "Every consonant can be named with three labels: where the obstruction happens (place), how it happens (manner), and whether the vocal folds vibrate (voicing). Learn the three labels and you can describe any consonant in any language without memorising lists." },
+    { t: "h", v: "Manner" },
+    { t: "p", v: "A stop blocks the air completely and then releases it: <i>p, b, t, d, k, g</i>. A fricative forces air through a narrow gap and makes turbulence: <i>f, v, s, z, sh, zh, th</i> in <i>think</i> and <i>this</i>, and <i>h</i>. An affricate is a stop that releases into a fricative as one sound: <i>ch</i> in <i>church</i>, <i>j</i> in <i>judge</i>. A nasal lowers the velum and lets air out through the nose: <i>m, n, ng</i>. An approximant narrows the mouth without turbulence: <i>l</i>, <i>r</i>, <i>w</i>, <i>y</i>." },
+    { t: "ex", v: ["/p/ voiceless bilabial stop: <i>pin</i>", "/b/ voiced bilabial stop: <i>bin</i>", "/f/ voiceless labiodental fricative: <i>fan</i>", "/v/ voiced labiodental fricative: <i>van</i>", "/θ/ voiceless dental fricative: <i>think</i>", "/ð/ voiced dental fricative: <i>this</i>", "/s/ voiceless alveolar fricative: <i>sip</i>", "/z/ voiced alveolar fricative: <i>zip</i>", "/ʃ/ voiceless postalveolar fricative: <i>ship</i>", "/ʒ/ voiced postalveolar fricative: <i>measure</i>", "/tʃ/ voiceless postalveolar affricate: <i>church</i>", "/dʒ/ voiced postalveolar affricate: <i>judge</i>", "/ŋ/ voiced velar nasal: <i>sing</i>", "/l/ voiced alveolar lateral approximant: <i>leaf</i>"] },
+    { t: "h", v: "The pairs that carry meaning" },
+    { t: "p", v: "English consonants come in voicing pairs. Swap one for its partner and you usually get a different word: <i>pin/bin</i>, <i>tin/din</i>, <i>coat/goat</i>, <i>fan/van</i>, <i>sip/zip</i>, <i>cheap/jeep</i>, <i>think/this</i>. That is what makes voicing contrastive in English rather than incidental." },
+    { t: "h", v: "Three consonants worth knowing" },
+    { t: "p", v: "<b>/ŋ/</b> is a single sound, not <i>n</i> plus <i>g</i>. <i>Singer</i> has no /g/; <i>finger</i> does, because the /g/ belongs to the next morpheme boundary. <b>/ʒ/</b> is rare at the start of English words and common in the middle, as in <i>measure</i>, <i>vision</i>, <i>genre</i>. <b>/h/</b> is the odd one out: it has no place of articulation in the mouth at all, only an open glottis and the shape of the vowel that follows." },
+    { t: "tip", v: "The <i>singer</i> / <i>finger</i> pair is a ready-made diagnostic question. If a student inserts a /g/ in <i>singer</i>, they are reading letters, not sounds." }
+  ],
+  terms: [
+    { t: "Place", d: "Where in the vocal tract the obstruction happens." },
+    { t: "Manner", d: "How the airstream is obstructed: stop, fricative, affricate, nasal, approximant." },
+    { t: "Stop", d: "A consonant made by blocking the air completely, then releasing it." },
+    { t: "Affricate", d: "A stop released into a fricative, heard as one sound." }
+  ],
+  check: { q: "Describe /dʒ/ with its three labels, and name the consonant that differs from it only in voicing.", a: "/dʒ/ is a voiced postalveolar affricate, as in <i>judge</i>. Its voiceless partner is /tʃ/, as in <i>church</i>." },
+  takeaway: "Three labels describe any consonant: place, manner, voicing."
+},
+{
+  id: "l4", n: 4, title: "Vowels: the space inside the mouth",
+  kicker: "Lesson 4",
+  blocks: [
+    { t: "p", v: "Consonants are made by blocking air. Vowels are made by shaping an open mouth. The tongue moves up or down (height), forward or back (backness), and the lips round or spread. Those three dimensions give the vowel space, usually drawn as a trapezium." },
+    { t: "h", v: "The English vowels" },
+    { t: "p", v: "British and American English differ in detail, but the standard inventory is about twelve monophthongs plus diphthongs. The traditional keyword sets are the easiest way to keep them apart: KIT, DRESS, TRAP, LOT, STRUT, FOOT, BATH, CLOTH, NURSE, FLEECE, GOOSE, THOUGHT. Each keyword stands for the vowel in that word, not for its spelling." },
+    { t: "ex", v: ["/iː/ FLEECE: <i>beat</i> — high, front, spread", "/ɪ/ KIT: <i>bit</i> — slightly lower and more central than /iː/", "/e/ DRESS: <i>bed</i>", "/æ/ TRAP: <i>bat</i> — low, front", "/ʌ/ STRUT: <i>but</i> — low, central", "/ɑː/ BATH and /ɒ/ LOT: <i>father</i>, <i>lot</i>", "/ɔː/ THOUGHT: <i>bought</i>", "/ʊ/ FOOT: <i>book</i>", "/uː/ GOOSE: <i>boot</i> — high, back, rounded", "/ɜː/ NURSE: <i>bird</i>", "/ə/ schwa: the unstressed vowel in <i>about</i>, <i>banana</i>"] },
+    { t: "h", v: "Diphthongs" },
+    { t: "p", v: "A diphthong is a vowel that moves: the tongue starts in one place and ends in another within a single syllable. FACE /eɪ/, PRICE /aɪ/, CHOICE /ɔɪ/, MOUTH /aʊ/ and GOAT /əʊ/ are the five that close towards a higher vowel. NEAR /ɪə/, SQUARE /eə/ and CURE /ʊə/ are centring diphthongs, and in many modern accents they are being replaced by long monophthongs." },
+    { t: "h", v: "The schwa" },
+    { t: "p", v: "Schwa /ə/ is the most common vowel in English and the least respected. It appears in unstressed syllables, where the vowel has lost its full quality: the first syllable of <i>about</i>, the middle of <i>banana</i>, the second of <i>sofa</i>. Reducing vowels to schwa is not laziness; it is the rhythm system of the language at work." },
+    { t: "key", v: "Length is not the only difference between /iː/ and /ɪ/. They also differ in quality: /iː/ is higher and fronter. Teaching it as 'long i versus short i' hides the part students actually need." },
+    { t: "tip", v: "Draw the trapezium on the board and place the class's own vowel mistakes on it. A student who says /i/ for /ɪ/ is moving one step too high, not breaking a rule." }
+  ],
+  terms: [
+    { t: "Monophthong", d: "A vowel with a single, steady quality." },
+    { t: "Diphthong", d: "A vowel that moves from one quality to another in one syllable." },
+    { t: "Schwa", d: "The mid central reduced vowel /ə/, usual in unstressed syllables." },
+    { t: "Rounding", d: "Whether the lips are rounded during a vowel." }
+  ],
+  check: { q: "Which is higher and fronter, /ɪ/ or /e/? Which of them is closer to /iː/?", a: "/ɪ/ is higher and fronter than /e/. /ɪ/ is the closer of the two to /iː/, which is why KIT and FLEECE are the pair learners most often merge." },
+  takeaway: "Vowels live in a space defined by height, backness and rounding; schwa is where unstressed vowels go."
+}
+
+,
+{
+  id: "l5", n: 5, title: "Syllables and stress",
+  kicker: "Lesson 5",
+  blocks: [
+    { t: "p", v: "Above the single sound sits the syllable. Every syllable has a nucleus, usually a vowel, and may have an onset before it and a coda after it. English allows heavy clusters: <i>strengths</i> begins with three consonants and ends with three more." },
+    { t: "ex", v: ["<i>a</i> — V, no onset, no coda", "<i>cat</i> — CVC", "<i>string</i> — CCCVC", "<i>glimpsed</i> — CCVCCCC: onset /ɡl/, nucleus /ɪ/, coda /mpst/"] },
+    { t: "p", v: "Not every combination is allowed. English syllables may not begin with /ŋ/, and a word may not begin with /tl/ or /pn/ although other languages allow it. These restrictions are the phonotactics of English: the grammar of what may stand next to what. Speakers apply them without thinking, which is why a borrowed word like <i>psychology</i> is repaired to fit." },
+    { t: "h", v: "Stress" },
+    { t: "p", v: "Stress is the prominence given to one syllable in a word: louder, longer, higher, and with a full vowel. It is part of the word's identity. <i>Record</i> as a noun has stress on the first syllable; as a verb, on the second. Get it wrong and the word is hard to process even when every sound is correct." },
+    { t: "p", v: "Stress placement in English is partly predictable from morphology and partly lexical. Germanic stems tend to keep stress on the root, so prefixes such as <i>un-</i> and <i>re-</i> are unstressed; suffixes such as <i>-ation</i>, <i>-ic</i> and <i>-ity</i> pull stress onto the syllable before them, as in <i>nation</i>, <i>national</i>, <i>nationality</i>. That is why the position of stress changes as the word grows." },
+    { t: "key", v: "Lexical stress belongs to the word and can change its meaning. Sentence stress belongs to the speaker and shows what the message is about: <i>I didn't say that</i> has as many meanings as there are words to stress." },
+    { t: "tip", v: "Marking stress on the board, not just the word, is one of the highest-value habits in an English classroom. A word written without its stress pattern is only half a word." }
+  ],
+  terms: [
+    { t: "Nucleus", d: "The core of a syllable, normally a vowel." },
+    { t: "Onset and coda", d: "Consonants before and after the nucleus." },
+    { t: "Phonotactics", d: "The rules for which sounds may combine in a language." },
+    { t: "Lexical stress", d: "The prominence pattern stored as part of a word." }
+  ],
+  check: { q: "Where does the stress fall in <i>photography</i>, and what happens to the vowels around it?", a: "Stress falls on the second syllable, pho-TOG-raphy. The first and third syllables reduce towards schwa, and the vowel that carried stress in <i>photograph</i> is no longer full." },
+  takeaway: "Syllables have a shape, and stress is part of what a word is."
+},
+{
+  id: "l6", n: 6, title: "Intonation, rhythm and tone",
+  kicker: "Lesson 6",
+  blocks: [
+    { t: "p", v: "Above the syllable sits the phrase. Speech is not a string of equally loud words: pitch rises and falls across a stretch of speech, and that melody carries meaning of its own. The unit over which the melody is organised is the tone unit, usually one clause or one piece of new information." },
+    { t: "h", v: "What pitch does in English" },
+    { t: "p", v: "A falling contour usually signals completion or certainty: <i>She's gone.</i> A rising contour signals a question, an invitation to continue, or politeness: <i>She's gone?</i> A fall followed by a rise signals that more is coming, or that the speaker is reserving judgement. The same words with a different contour are a statement, a challenge, or an invitation." },
+    { t: "ex", v: ["Fall: <i>I finished the report.</i> — finished, nothing more to say", "Rise: <i>You finished the report?</i> — asking for confirmation", "Fall-rise: <i>I finished the report…</i> — but there is a problem", "Level: <i>I finished the report.</i> — flat, often bored or hostile"] },
+    { t: "h", v: "Rhythm" },
+    { t: "p", v: "English is often described as stress-timed: stressed syllables fall at roughly regular intervals and unstressed syllables are squeezed between them. That is why <i>the CAT sat on the MAT</i> and <i>the CAT was sitting on the MAT</i> take about the same time. Languages such as Spanish or French are described as syllable-timed, with each syllable given similar length. The difference explains a lot of what sounds like a foreign accent in either direction." },
+    { t: "h", v: "Tone is a different thing" },
+    { t: "p", v: "In tone languages such as Mandarin or Yoruba, pitch is part of the word itself: change the tone and you change the word, not the attitude. English uses pitch across the phrase, not inside the word, which is why English speakers find tone languages hard and tone-language speakers often flatten English intonation." },
+    { t: "key", v: "Intonation is not decoration. It marks whether a turn is finished, whether an answer is expected, and how the speaker feels about what they are saying." },
+    { t: "tip", v: "Ask a class to say one sentence four ways and guess the meaning each time. Intonation is the fastest place to show that meaning is not only in words." }
+  ],
+  terms: [
+    { t: "Intonation", d: "The pitch pattern of a phrase." },
+    { t: "Tone unit", d: "The stretch of speech over which one pitch contour runs." },
+    { t: "Stress-timing", d: "A rhythm in which stressed syllables fall at regular intervals." },
+    { t: "Tone language", d: "A language in which pitch distinguishes words." }
+  ],
+  check: { q: "A student says <i>You are coming</i> with a rising contour when they mean to state a fact. What have they changed, and what will the listener understand?", a: "They have changed the intonation, not the words. A rise turns a statement into a question, so the listener will hear an invitation to confirm rather than a fact." },
+  takeaway: "Pitch and rhythm carry meaning that words alone do not."
+},
+{
+  id: "l7", n: 7, title: "Phonemes, allophones and minimal pairs",
+  kicker: "Lesson 7",
+  blocks: [
+    { t: "p", v: "A phoneme is a sound that can distinguish one word from another in a language. The test is the minimal pair: two words with different meanings that differ in exactly one sound in the same position. <i>Sip</i> and <i>zip</i> differ only in the first consonant, so /s/ and /z/ are separate phonemes in English." },
+    { t: "p", v: "Not every difference is contrastive. Say <i>top</i> with your hand in front of your mouth and you will feel a puff of air after the <i>t</i>. Say <i>stop</i> and the puff is gone. Both are <i>t</i> to an English speaker, and swapping them does not make a new word. They are allophones: two pronunciations of the same phoneme, used in different environments." },
+    { t: "ex", v: ["/p/ → [pʰ] at the start of a stressed syllable: <i>pin</i>", "/p/ → [p] after /s/: <i>spin</i>", "/p/ → [p̚] unreleased at the end of a word: <i>lip</i>", "/t/ → [ɾ] between voiced sounds in many American varieties: <i>writer</i>, <i>water</i>", "/l/ → [ɫ] darker in the coda: <i>feel</i> versus <i>leaf</i>"] },
+    { t: "h", v: "Complementary distribution" },
+    { t: "p", v: "Allophones usually appear in complementary distribution: each one has its own territory, and they never occur in the same environment. Aspirated [pʰ] only at the start of a stressed syllable; unaspirated [p] only after /s/. Because they never meet, they can never contrast, and the language treats them as one unit. Where two sounds can appear in the same environment and the choice is free, that is free variation, as with the two pronunciations of <i>either</i>." },
+    { t: "key", v: "Two sounds are separate phonemes if swapping them changes a word. They are allophones of one phoneme if they never appear in the same position and swapping them changes nothing." },
+    { t: "tip", v: "Learners often hear allophones as different sounds. A Spanish speaker may hear [pʰ] and [p] as the same, which is correct, and [b] and [p] as different, which is also correct; the difficulty is production, not perception." }
+  ],
+  terms: [
+    { t: "Phoneme", d: "A contrastive sound unit in a language, written / /." },
+    { t: "Allophone", d: "A variant pronunciation of a phoneme, written [ ]." },
+    { t: "Minimal pair", d: "Two words differing in one sound in the same position, with different meanings." },
+    { t: "Complementary distribution", d: "Two variants each occurring only in environments where the other cannot." }
+  ],
+  check: { q: "<i>Bit</i> and <i>pit</i> differ in one sound and mean different things. <i>Pit</i> and <i>spit</i> also differ in one sound. Why is the first pair evidence for two phonemes and the second not?", a: "<i>Bit</i> and <i>pit</i> are a minimal pair, so /b/ and /p/ contrast. <i>Pit</i> and <i>spit</i> are not a minimal pair: <i>spit</i> has an extra /s/ at the start, so the difference is not in the same position and the two words are not the same shape." },
+  takeaway: "Contrast makes a phoneme; environment makes an allophone."
+}
+
+,
+{
+  id: "l8", n: 8, title: "Distinctive features and phonological rules",
+  kicker: "Lesson 8",
+  blocks: [
+    { t: "p", v: "Phonemes are not a list of unrelated sounds. Each one is a bundle of features, and the features are what phonology actually works with. A feature is a binary property: a sound has it or does not. /p/ is voiceless, /b/ is voiced, and that one feature separates them everywhere in the language." },
+    { t: "ex", v: ["[±voice]: do the vocal folds vibrate? /b/ +voice, /p/ −voice", "[±sonorant]: does air flow freely enough for voicing? vowels, nasals, liquids +sonorant; stops, fricatives −sonorant", "[±continuant]: is the airflow continuous? /s/ +continuant, /t/ −continuant", "[±nasal]: is the velum lowered? /m/ +nasal, /b/ −nasal", "[±coronal]: is the tongue tip or blade raised? /t/ +coronal, /k/ −coronal"] },
+    { t: "p", v: "Features group sounds into natural classes, and rules apply to natural classes, not to arbitrary lists. English plural voicing assimilation does not target 's and z and ɪz' as three memorised forms; it targets the feature [voice]. That is why the rule covers every stem in the language, including words invented tomorrow." },
+    { t: "h", v: "Writing a rule" },
+    { t: "p", v: "A phonological rule is written as a change, a target and an environment. The notation reads left to right: the input, an arrow, the output, a slash, then the environment with an underline marking where the sound sits." },
+    { t: "ex", v: ["Aspiration: /p, t, k/ → [+spread glottis] / # ___ V́  (word-initially before a stressed vowel)", "Flapping: /t, d/ → [ɾ] / V́ ___ V (between a stressed vowel and an unstressed one)", "Devoicing: /l, r, w/ → [−voice] / [−voice] ___ (after a voiceless stop, as in <i>play</i>, <i>tree</i>)", "Plural: /z/ → [s] / [−voice] ___ (after a voiceless sound)"] },
+    { t: "p", v: "Rules are ordered, and the order matters. In <i>cats</i> the plural rule sees a voiceless /t/ and chooses [s]; in <i>dogs</i> it sees a voiced /ɡ/ and keeps [z]. The same rule, applied to different inputs, produces three surface forms: [s], [z] and [ɪz]." },
+    { t: "key", v: "Phonology is not a list of exceptions. It is a small set of features and rules that generate all the forms, including the ones you have never heard." },
+    { t: "tip", v: "When a class keeps making the same pronunciation mistake, look for the feature behind it. A learner who devoices final consonants has a [voice] problem, not twelve separate word problems." }
+  ],
+  terms: [
+    { t: "Distinctive feature", d: "A binary property that distinguishes phonemes, such as [voice]." },
+    { t: "Natural class", d: "A group of sounds that share features and behave alike in rules." },
+    { t: "Rule environment", d: "The context in which a phonological rule applies." },
+    { t: "Underlying form", d: "The stored form of a morpheme before rules apply." }
+  ],
+  check: { q: "The plural of <i>cat</i> is [kæts] and of <i>dog</i> is [dɒɡz]. Write the rule that produces both, in words or in notation.", a: "A voiceless plural suffix /z/ becomes [s] after a voiceless sound and stays [z] after a voiced one: /z/ → [s] / [−voice] ___. The [ɪz] form after sibilants is a separate rule that inserts a vowel." },
+  takeaway: "Features and rules turn a list of sounds into a system."
+},
+{
+  id: "l9", n: 9, title: "What happens to sounds in connected speech",
+  kicker: "Lesson 9",
+  blocks: [
+    { t: "p", v: "Words are not pronounced one at a time. In a stream of speech, sounds influence their neighbours, disappear, or are inserted to make the sequence easier to say. These processes are regular, and a teacher who can name them can explain half of what students call 'native speakers talking too fast'." },
+    { t: "h", v: "Assimilation" },
+    { t: "p", v: "A sound takes on a feature of a neighbouring sound. In <i>ten bikes</i>, the /n/ of <i>ten</i> becomes /m/ before the bilabial /b/: [tem baɪks]. In <i>handbag</i>, the /d/ becomes /b/ for the same reason. In <i>cats</i> the plural is [s], while in <i>dogs</i> it is [z], because the suffix copies the voicing of the last sound of the stem. That is voicing assimilation, and it is the reason the English plural has three pronunciations." },
+    { t: "ex", v: ["<i>ten bikes</i> → [tem baɪks]: place assimilation", "<i>cats</i> → [kæts], <i>dogs</i> → [dɒɡz], <i>buses</i> → [bʌsɪz]: voicing assimilation", "<i>input</i> → [ɪmpʊt]: place assimilation across a morpheme boundary"] },
+    { t: "h", v: "Elision, epenthesis, flapping" },
+    { t: "p", v: "Elision deletes a sound: the /t/ in <i>next day</i> disappears in fast speech, and the middle vowel of <i>comfortable</i> is often lost so that four written syllables become three spoken ones. Epenthesis inserts a sound to break up an awkward cluster: many speakers say [wɔːmpθ] for <i>warmth</i>, and [sʌmpθɪŋ] for <i>something</i>. Flapping turns /t/ and /d/ into a quick tap between voiced sounds in many American varieties, which is why <i>writer</i> and <i>rider</i> can sound the same." },
+    { t: "h", v: "Reduction" },
+    { t: "p", v: "Unstressed vowels reduce to schwa or disappear. <i>Banana</i> is [bəˈnɑːnə], not three full vowels. Function words are the most affected: <i>and</i> becomes [ən] or [n], <i>of</i> becomes [əv] or [ə], <i>to</i> becomes [tə]. This is not sloppy speech; it is how the rhythm system marks which words carry the message." },
+    { t: "key", v: "Assimilation makes sounds similar. Elision deletes. Epenthesis inserts. Reduction weakens unstressed vowels. Four names cover most of the mystery." },
+    { t: "tip", v: "Teach listening with the process, not against it. If students expect [kæts] and hear [kæts] but expect [dɒɡs] and hear [dɒɡz], they need the voicing rule, not more repetition." }
+  ],
+  terms: [
+    { t: "Assimilation", d: "A sound takes on a feature of a neighbouring sound." },
+    { t: "Elision", d: "A sound is dropped in connected speech." },
+    { t: "Epenthesis", d: "A sound is inserted to ease a cluster." },
+    { t: "Vowel reduction", d: "An unstressed vowel weakens, usually to schwa." }
+  ],
+  check: { q: "Explain why the plural is [s] in <i>cats</i> but [z] in <i>dogs</i>, using the word assimilation.", a: "The plural suffix has no fixed voicing of its own; it copies the last sound of the stem. After the voiceless /t/ of <i>cat</i> it is voiceless [s]; after the voiced /ɡ/ of <i>dog</i> it is voiced [z]. That copying is voicing assimilation." },
+  takeaway: "Connected speech is rule-governed: assimilation, elision, epenthesis and reduction."
+},
+{
+  id: "l10", n: 10, title: "Sound and spelling: why English spelling misleads",
+  kicker: "Bridge lesson",
+  blocks: [
+    { t: "p", v: "This lesson bridges into module 10 on writing systems. It is here because a teacher cannot explain English pronunciation without explaining why the spelling disagrees with it." },
+    { t: "p", v: "English spelling is a historical record, not a phonetic transcript. It was largely fixed by printers in the fifteenth and sixteenth centuries, and then the pronunciation kept changing underneath it. The result is a system that preserves the shape of words while their sounds moved on." },
+    { t: "h", v: "Four reasons for the mismatch" },
+    { t: "p", v: "First, the Great Vowel Shift: between roughly 1400 and 1700 the long vowels of English moved their position in the mouth, so <i>bite</i> stopped sounding like <i>beet</i> while its spelling stayed. Second, printing and standardisation froze spellings that had been fluid. Third, English borrowed heavily from French, Latin and Greek, keeping the donor spelling: <i>philosophy</i> keeps <i>ph</i> for /f/. Fourth, some letters were added to signal history, as with the <i>b</i> in <i>debt</i> and <i>doubt</i>, restored from Latin by Renaissance scholars who never pronounced it." },
+    { t: "ex", v: ["<i>though</i> /ðəʊ/, <i>through</i> /θruː/, <i>tough</i> /tʌf/, <i>thought</i> /θɔːt/", "<i>knight</i> /naɪt/: three phonemes, six letters", "<i>psychology</i> /saɪˈkɒlədʒi/: <i>p</i> silent, <i>ch</i> for /k/", "<i>colonel</i> /ˈkɜːnl/: spelling and sound almost unrelated"] },
+    { t: "h", v: "What is regular" },
+    { t: "p", v: "The system is not random. Most consonants are predictable, digraphs such as <i>sh</i>, <i>ch</i>, <i>th</i> and <i>ng</i> are consistent, and many spelling patterns do mark vowel quality, as in <i>bit</i> and <i>bite</i> or <i>hop</i> and <i>hope</i>. The irregular words are frequent ones, which is why they dominate early reading lessons." },
+    { t: "h", v: "Why it matters for a teacher" },
+    { t: "p", v: "If spelling is treated as a code for sound, English looks broken. If it is treated as a record of the word's history and its morphemes, most of it makes sense. That is why linguists argue for teaching spelling alongside morphology and etymology rather than as pure phonics: <i>sign</i> keeps its <i>g</i> because of <i>signal</i>, and <i>magic</i> keeps its <i>c</i> because of <i>magician</i>." },
+    { t: "tip", v: "When a spelling looks absurd, ask what the word was before English borrowed it. The answer is usually visible in a related word the students already know." }
+  ],
+  terms: [
+    { t: "Great Vowel Shift", d: "The change in long vowel quality in English between about 1400 and 1700." },
+    { t: "Digraph", d: "Two letters representing one sound, as in <i>sh</i> or <i>th</i>." },
+    { t: "Etymology", d: "The history and origin of a word." },
+    { t: "Morphological spelling", d: "Spelling that keeps a constant form across related words, as in <i>sign</i> and <i>signal</i>." }
+  ],
+  check: { q: "Count the phonemes in <i>though</i> and in <i>thought</i>. Why does the letter count not help?", a: "<i>Though</i> has two phonemes, /ðəʊ/; <i>thought</i> has three, /θɔːt/. The letters <i>gh</i> represent no sound in the first and no separate sound in the second, because the spelling was fixed before the vowels and consonants around it changed." },
+  takeaway: "English spelling records history and morphology, not sound."
+}
+];
+
+COURSE.modules[0].quiz = {
+  pass: 10,
+  intro: "Fourteen questions. Ten correct passes the module and unlocks the certificate. Every answer comes back with an explanation, right or wrong.",
+  items: [
+    { q: "Which pair is a minimal pair in English?",
+      opts: ["cat / cats", "string / strong", "desk / desks", "sip / zip"],
+      a: 3,
+      why: "<i>Sip</i> and <i>zip</i> differ in one sound, in the same position, and mean different things. <i>Cat/cats</i> and <i>desk/desks</i> add a sound; <i>string/strong</i> differs in two." },
+    { q: "The plural is [s] in <i>cats</i> and [z] in <i>dogs</i>. Which process explains this?",
+      opts: ["Free variation", "Voicing assimilation", "Epenthesis", "Stress shift"],
+      a: 1,
+      why: "The suffix copies the voicing of the last sound of the stem: voiceless [s] after /t/, voiced [z] after /ɡ/. That is voicing assimilation." },
+    { q: "How many phonemes are there in <i>knight</i>?",
+      opts: ["3", "4", "5", "6"],
+      a: 0,
+      why: "<i>Knight</i> is /naɪt/, three phonemes: /n/, /aɪ/ and /t/. The <i>k</i> and <i>gh</i> are silent letters, not sounds. The diphthong counts as one phoneme here; a narrow transcription may write it as two vowel targets, but the phoneme count stays three." },
+    { q: "In many American varieties the <i>t</i> in <i>writer</i> is pronounced as a quick tap [ɾ], so it sounds like <i>rider</i>. What is this?",
+      opts: ["Aspiration", "Flapping", "Elision", "Devoicing"],
+      a: 1,
+      why: "Flapping turns /t/ and /d/ into a tap between vowels when the following vowel is unstressed, as in <i>writer</i>, <i>water</i> and <i>atom</i>. It is blocked before a stressed vowel, which is why <i>attack</i> keeps a real /t/." },
+    { q: "Which symbol is the voiceless postalveolar fricative?",
+      opts: ["/ʒ/", "/ʃ/", "/tʃ/", "/s/"],
+      a: 1,
+      why: "/ʃ/ as in <i>ship</i> is voiceless; /ʒ/ as in <i>measure</i> is its voiced partner; /tʃ/ is an affricate; /s/ is alveolar." },
+    { q: "In <i>pin</i> the <i>p</i> is [pʰ]; in <i>spin</i> it is [p]. What is the relationship between [pʰ] and [p] in English?",
+      opts: ["They are two separate phonemes.", "They are allophones of the same phoneme, in complementary distribution.", "They are in free variation.", "They form a minimal pair."],
+      a: 1,
+      why: "Both are /p/. Voiceless stops are aspirated at the onset of a stressed syllable; when the stop follows /s/ in the same syllable, aspiration is blocked. Each variant has its own environment, so they never contrast." },
+    { q: "Which statement about stress in <i>photograph</i>, <i>photography</i> and <i>photographic</i> is correct?",
+      opts: ["Stress stays on the first syllable in all three.", "Stress moves between syllables, and unstressed vowels reduce.", "English has no word stress, only sentence stress.", "Stress is fixed on the last syllable of every English word."],
+      a: 1,
+      why: "Stress shifts as the suffix changes (PHO-tograph, pho-TOG-raphy, pho-to-GRAPH-ic), and the vowels that lose stress reduce, usually to schwa." },
+    { q: "Which word ends in /ŋ/ with no /ɡ/ after it?",
+      opts: ["finger", "hunger", "sing", "angle"],
+      a: 2,
+      why: "After /ŋ/ the /ɡ/ was lost in some words (<i>sing</i>, <i>singer</i>, <i>long</i>) and kept in others (<i>finger</i>, <i>hunger</i>, <i>angle</i>). The change worked word by word, so you cannot predict it from the shape of the word; you learn it with the word." },
+    { q: "<i>Though</i>, <i>through</i> and <i>tough</i> share four letters but have different vowels and consonants. What is the best explanation?",
+      opts: ["English has no spelling system.", "<i>gh</i> is always silent.", "Spelling was fixed before later sound changes, so the letters no longer map one-to-one onto sounds.", "The words come from different languages, so they follow different rules."],
+      a: 2,
+      why: "The spellings were standardised while pronunciation was still changing, and later changes such as the Great Vowel Shift widened the gap. Some of the words do have different origins, but that is not why <i>gh</i> behaves differently." },
+    { q: "Which word has a consonant cluster in its coda?",
+      opts: ["string", "play", "glimpsed", "tree"],
+      a: 2,
+      why: "<i>Glimpsed</i> is /ɡlɪmpst/: onset /ɡl/, nucleus /ɪ/, coda /mpst/. In <i>string</i>, <i>play</i> and <i>tree</i> the clusters sit in the onset, before the vowel." },
+    { q: "A learner says <i>comfortable</i> with four syllables, while many native speakers use three. How should a linguist describe this?",
+      opts: ["A grammatical error", "A morphological error", "A normal connected-speech reduction of an unstressed vowel", "A syntax error"],
+      a: 2,
+      why: "The three-syllable form comes from elision and vowel reduction in connected speech. The four-syllable form is a careful, spelling-influenced pronunciation. The difference is a matter of speech style, not of grammar." },
+    { q: "Which sentence states the difference between phonetics and phonology correctly?",
+      opts: ["Phonetics studies how sounds are physically produced and perceived; phonology studies how sounds pattern in a language.", "Phonetics studies writing; phonology studies speech.", "Phonology studies meaning; phonetics studies grammar.", "They are two names for the same field."],
+      a: 0,
+      why: "Phonetics is the physical side; phonology is the system: which sounds contrast, where they may appear, and how they change next to each other." },
+    { q: "In which word is the initial stop aspirated?",
+      opts: ["stop", "top", "sky", "spit"],
+      a: 1,
+      why: "Voiceless stops are aspirated when they begin a stressed syllable, so <i>top</i> is [tʰɒp]. In <i>stop</i>, <i>sky</i> and <i>spit</i> the stop follows /s/ in the same syllable and is unaspirated." },
+    { q: "Which pair differs only in voicing?",
+      opts: ["pin / pen", "pin / bin", "pin / pit", "pin / spin"],
+      a: 1,
+      why: "<i>Pin</i> and <i>bin</i> differ only in the voicing of the first consonant, /p/ versus /b/. The other pairs differ in vowel, in a final consonant, or by adding a sound." }
+  ]
+};
+
+(function () {
+  var LS = "ling1.v1";
+  var state = load();
+  var el = function (id) { return document.getElementById(id); };
+
+  function load() {
+    var d = { done: {}, scores: {}, certs: {}, name: "Nabil Rkiki" };
+    try { var raw = localStorage.getItem(LS); if (raw) { var p = JSON.parse(raw); for (var k in p) d[k] = p[k]; } } catch (e) {}
+    return d;
+  }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function rich(s) { return s; }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function humanDate(iso) {
+    var p = iso.split("-"); var m = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    return parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+
+  // Deterministic certificate code: module + date + name hash + checksum.
+  function h32(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function b36(n, len) {
+    var s = n.toString(36).toUpperCase();
+    while (s.length < len) s = "0" + s;
+    return s.slice(-len);
+  }
+  function certCode(name, modId, iso) {
+    var base = name.trim().toLowerCase() + "|" + modId + "|" + iso;
+    var a = b36(h32(base), 4), b = b36(h32(base + "salt"), 3);
+    return "LNG" + modId + "-" + iso.replace(/-/g, "") + "-" + a + b;
+  }
+  function parseCode(code) {
+    var m = /^LNG(\d+)-(\d{4})(\d{2})(\d{2})-([0-9A-Z]{7})$/.exec(code.trim().toUpperCase());
+    if (!m) return null;
+    return { mod: parseInt(m[1], 10), iso: m[2] + "-" + m[3] + "-" + m[4], rest: m[5] };
+  }
+
+  function mod() { return COURSE.modules[0]; }
+  function modDone(id) { return !!state.done[id]; }
+  function totalDone() { var c = 0; for (var i = 0; i < COURSE.modules.length; i++) if (state.done[COURSE.modules[i].id]) c++; return c; }
+
+  function view(html) { el("app").innerHTML = html; window.scrollTo(0, 0); }
+
+  function header(sub, back) {
+    return '<header class="top">' +
+      (back ? '<a class="back" href="' + back + '">&larr;</a>' : '') +
+      '<div><div class="brand">Linguistics I</div><div class="sub">' + sub + '</div></div>' +
+      (back ? '<a class="home" href="#/">Home</a>' : '') + '</header>';
+  }
+
+  function home() {
+    var m = mod();
+    var done = totalDone();
+    var pct = Math.round(done / COURSE.modules.length * 100);
+    var h = '<div class="wrap">' + header("A university-level course for an English teacher", "") +
+      '<section class="hero"><div class="ring" style="--p:' + pct + '"><span>' + done + '<small>/' + COURSE.modules.length + '</small></span></div>' +
+      '<div><h1>' + COURSE.title + '</h1><p>' + COURSE.subtitle + '</p>' +
+      '<a class="btn primary" href="#/m/1">' + (modDone(1) ? "Review module 1" : "Start module 1") + '</a></div></section>';
+
+    h += '<h2 class="sect">Modules</h2><ul class="mods">';
+    COURSE.modules.forEach(function (x) {
+      var isDone = modDone(x.id), soon = x.status !== "ready";
+      h += '<li class="mod ' + (soon ? "soon" : "") + '">' +
+        '<a href="' + (soon ? "#/soon/" + x.id : "#/m/" + x.id) + '">' +
+        '<span class="num">' + x.id + '</span>' +
+        '<span class="mtxt"><strong>' + x.title + '</strong><em>' + x.tag + '</em></span>' +
+        '<span class="tick ' + (isDone ? "on" : "") + '">' + (isDone ? "&#10003;" : soon ? "v2" : "&#8250;") + '</span></a></li>';
+    });
+    h += '</ul>';
+    h += '<div class="row2"><a class="btn ghost" href="#/cert">Certificate</a><a class="btn ghost" href="#/verify">Verify a code</a></div>';
+    h += '<footer>Made by Mr. Nabil Rkiki &middot; ' + COURSE.version + ' &middot; progress is saved on this device</footer></div>';
+    view(h);
+  }
+
+  function soonView(id) {
+    var x = null;
+    COURSE.modules.forEach(function (m) { if (m.id === id) x = m; });
+    if (!x) return home();
+    var h = '<div class="wrap">' + header("Module " + x.id, "#/") + '<h1>' + x.title + '</h1><p class="lede">' + x.tag + '</p>' +
+      '<div class="notice">This module is planned for v2. Module 1 is complete and playable now.</div>' +
+      '<h2 class="sect">Planned lessons</h2><ol class="plain">';
+    (x.outline || []).forEach(function (l) { h += '<li>' + l + '</li>'; });
+    h += '</ol><a class="btn primary" href="#/m/1">Go to module 1</a></div>';
+    view(h);
+  }
+
+  function moduleView(id) {
+    if (id !== 1) return soonView(id);
+    var m = mod();
+    var h = '<div class="wrap">' + header("Module 1", "#/") +
+      '<div class="pill">Module 1</div><h1>' + m.title + '</h1><p class="lede">' + m.tag + ' &middot; ' + m.lessons.length + ' lessons &middot; ' + m.quiz.items.length + ' questions</p>';
+    var doneCount = 0;
+    m.lessons.forEach(function (l) { if (state.done[l.id]) doneCount++; });
+    h += '<div class="bar"><i style="width:' + Math.round(doneCount / m.lessons.length * 100) + '%"></i></div>';
+    h += '<ul class="lessons">';
+    m.lessons.forEach(function (l) {
+      var d = state.done[l.id];
+      h += '<li><a href="#/l/' + l.id + '"><span class="ln">' + l.n + '</span><span class="lt">' + l.title + '</span><span class="tick ' + (d ? "on" : "") + '">' + (d ? "&#10003;" : "&#8250;") + '</span></a></li>';
+    });
+    h += '</ul>';
+    var sc = state.scores[1];
+    h += '<a class="btn primary wide" href="#/q/1">' + (sc ? "Retake the module quiz" : "Module quiz") + '</a>';
+    if (sc) h += '<p class="small center">Last score: ' + sc.score + '/' + sc.total + (sc.pass ? " &middot; passed" : " &middot; not passed yet") + '</p>';
+    h += '<a class="btn ghost wide" href="#/g/1">Glossary of module 1</a></div>';
+    view(h);
+  }
+
+  function lessonView(lid) {
+    var m = mod(), l = null;
+    m.lessons.forEach(function (x) { if (x.id === lid) l = x; });
+    if (!l) return moduleView(1);
+    var h = '<div class="wrap">' + header("Module 1 &middot; " + l.kicker, "#/m/1") +
+      '<h1 class="lh">' + l.title + '</h1><div class="bar thin"><i style="width:' + Math.round(l.n / m.lessons.length * 100) + '%"></i></div><article class="lesson">';
+    l.blocks.forEach(function (b) {
+      if (b.t === "h") h += '<h3>' + b.v + '</h3>';
+      else if (b.t === "p") h += '<p>' + rich(b.v) + '</p>';
+      else if (b.t === "ex") h += '<ul class="ex">' + b.v.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul>';
+      else if (b.t === "key") h += '<div class="key"><b>Key idea</b><p>' + b.v + '</p></div>';
+      else if (b.t === "tip") h += '<div class="tip"><b>In the classroom</b><p>' + b.v + '</p></div>';
+    });
+    if (l.terms && l.terms.length) {
+      h += '<h3>Terms</h3><dl class="terms">';
+      l.terms.forEach(function (t) { h += '<dt>' + t.t + '</dt><dd>' + t.d + '</dd>'; });
+      h += '</dl>';
+    }
+    h += '<div class="check"><b>Check yourself</b><p>' + l.check.q + '</p><button class="btn small" data-reveal>Show answer</button><div class="ans" hidden>' + l.check.a + '</div></div>';
+    h += '<div class="key one"><b>One line to remember</b><p>' + l.takeaway + '</p></div>';
+    h += '</article><div class="row2">';
+    h += l.n > 1 ? '<a class="btn ghost" href="#/l/' + m.lessons[l.n - 2].id + '">&larr; Previous</a>' : '<span></span>';
+    h += l.n < m.lessons.length ? '<a class="btn primary" href="#/l/' + m.lessons[l.n].id + '">Next lesson</a>' : '<a class="btn primary" href="#/q/1">Module quiz</a>';
+    h += '</div><button class="btn done wide" data-done="' + l.id + '">' + (state.done[l.id] ? "&#10003; Lesson finished" : "Mark lesson as finished") + '</button></div>';
+    view(h);
+    var rv = document.querySelector("[data-reveal]");
+    if (rv) rv.onclick = function () { var a = document.querySelector(".ans"); a.hidden = !a.hidden; rv.textContent = a.hidden ? "Show answer" : "Hide answer"; };
+    var dn = document.querySelector("[data-done]");
+    if (dn) dn.onclick = function () {
+      state.done[l.id] = !state.done[l.id]; save();
+      dn.innerHTML = state.done[l.id] ? "&#10003; Lesson finished" : "Mark lesson as finished";
+    };
+  }
+
+  function glossaryView() {
+    var m = mod();
+    var h = '<div class="wrap">' + header("Glossary", "#/m/1") + '<h1>Glossary of module 1</h1>';
+    var seen = {};
+    m.lessons.forEach(function (l) {
+      h += '<h2 class="sect">' + l.n + '. ' + l.title + '</h2><dl class="terms">';
+      (l.terms || []).forEach(function (t) { if (!seen[t.t]) { seen[t.t] = 1; h += '<dt>' + t.t + '</dt><dd>' + t.d + '</dd>'; } });
+      h += '</dl>';
+    });
+    h += '</div>';
+    view(h);
+  }
+
+  var quiz = { i: 0, answers: [] };
+  function quizView(id) {
+    if (id !== 1) return soonView(id);
+    quiz = { i: 0, answers: [] };
+    renderQ();
+  }
+  function renderQ() {
+    var m = mod(), it = m.quiz.items[quiz.i], n = m.quiz.items.length;
+    var h = '<div class="wrap">' + header("Module 1 quiz", "#/m/1") +
+      '<div class="qtop"><span>Question ' + (quiz.i + 1) + ' of ' + n + '</span><span>' + (m.quiz.pass) + ' to pass</span></div>' +
+      '<div class="bar thin"><i style="width:' + Math.round(quiz.i / n * 100) + '%"></i></div>' +
+      '<h2 class="q">' + it.q + '</h2><div class="opts">';
+    it.opts.forEach(function (o, k) {
+      h += '<button class="opt" data-k="' + k + '"><span class="ok">' + String.fromCharCode(65 + k) + '</span><span>' + o + '</span></button>';
+    });
+    h += '</div><div id="fb"></div></div>';
+    view(h);
+    var btns = document.querySelectorAll(".opt");
+    for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { answer(parseInt(this.getAttribute("data-k"), 10), btns); };
+  }
+  function answer(k, btns) {
+    var m = mod(), it = m.quiz.items[quiz.i], ok = k === it.a;
+    for (var i = 0; i < btns.length; i++) { btns[i].disabled = true; if (i === it.a) btns[i].classList.add("right"); }
+    if (!ok) btns[k].classList.add("wrong");
+    quiz.answers.push(ok);
+    el("fb").innerHTML = '<div class="fb ' + (ok ? "good" : "bad") + '"><b>' + (ok ? "Correct" : "Not this one") + '</b><p>' + it.why + '</p></div>' +
+      '<button class="btn primary wide" id="nx">' + (quiz.i + 1 < m.quiz.items.length ? "Next question" : "See the result") + '</button>';
+    el("nx").onclick = function () {
+      quiz.i++;
+      if (quiz.i < m.quiz.items.length) renderQ(); else result();
+    };
+  }
+  function result() {
+    var m = mod(), score = quiz.answers.filter(Boolean).length, pass = score >= m.quiz.pass;
+    state.scores[1] = { score: score, total: m.quiz.items.length, pass: pass };
+    if (pass) state.done[1] = true;
+    save();
+    var h = '<div class="wrap">' + header("Result", "#/m/1") + '<div class="score ' + (pass ? "pass" : "fail") + '"><b>' + score + '/' + m.quiz.items.length + '</b><span>' + (pass ? "Module passed" : "Not passed yet") + '</span></div>';
+    h += '<p class="center">' + (pass ? "Module 1 is complete. Your certificate is ready." : "You need " + m.quiz.pass + " correct answers. Review the lessons and try again.") + '</p>';
+    h += '<ul class="plain res">';
+    m.quiz.items.forEach(function (it, i) { h += '<li class="' + (quiz.answers[i] ? "y" : "n") + '">' + (quiz.answers[i] ? "&#10003;" : "&#10007;") + ' <span>' + it.q + '</span></li>'; });
+    h += '</ul>';
+    h += pass ? '<a class="btn primary wide" href="#/cert/1">Open my certificate</a>' : '<a class="btn primary wide" href="#/m/1">Back to the lessons</a>';
+    h += '<a class="btn ghost wide" href="#/q/1">Try the quiz again</a></div>';
+    view(h);
+  }
+
+  function certView(mid) {
+    mid = mid || 1;
+    var m = mod();
+    if (!modDone(1)) {
+      view('<div class="wrap">' + header("Certificate", "#/") + '<div class="notice">Pass the module 1 quiz to unlock the certificate.</div><a class="btn primary" href="#/q/1">Take the quiz</a></div>');
+      return;
+    }
+    var iso = today(), name = state.name || "Nabil Rkiki", code = certCode(name, mid, iso);
+    var h = '<div class="wrap certwrap">' + header("Certificate", "#/") +
+      '<div class="cert" id="cert"><div class="cseal">Linguistics I</div><p class="csmall">This certifies that</p><h1 class="cname">' + esc(name) + '</h1>' +
+      '<p class="csmall">has completed module ' + mid + '</p><h2 class="cmod">' + m.title + '</h2>' +
+      '<p class="csmall">' + m.lessons.length + ' lessons and a ' + m.quiz.items.length + '-question assessment, score ' + state.scores[1].score + '/' + m.quiz.items.length + '</p>' +
+      '<div class="cfoot"><div><span>Date</span><b>' + humanDate(iso) + '</b></div><div><span>Verification code</span><b class="code">' + code + '</b></div></div>' +
+      '<div class="csig">Mr. Nabil Rkiki &middot; course author</div></div>' +
+      '<label class="field">Name on the certificate<input id="nm" value="' + esc(name) + '"></label>' +
+      '<button class="btn primary wide" id="print">Print or save as PDF</button>' +
+      '<p class="small center">The code changes if you edit the name or the date. Anyone can check it on the verify screen.</p>' +
+      '<a class="btn ghost wide" href="#/verify">Verify a code</a></div>';
+    view(h);
+    el("nm").oninput = function () { state.name = this.value; save(); certView(mid); };
+    el("print").onclick = function () { window.print(); };
+  }
+
+  function verifyView() {
+    var h = '<div class="wrap">' + header("Verify", "#/") + '<h1>Verify a certificate</h1>' +
+      '<p class="lede">Enter the name and the code printed on the certificate.</p>' +
+      '<label class="field">Name<input id="vn" placeholder="Name on the certificate"></label>' +
+      '<label class="field">Code<input id="vc" placeholder="LNG1-20260101-XXXXXXXX"></label>' +
+      '<button class="btn primary wide" id="vgo">Check the code</button><div id="vr"></div></div>';
+    view(h);
+    el("vgo").onclick = function () {
+      var name = el("vn").value, code = el("vc").value;
+      var p = parseCode(code);
+      if (!p) { el("vr").innerHTML = '<div class="fb bad"><b>Not a valid code</b><p>The format is LNG, the module number, the date, then seven characters.</p></div>'; return; }
+      var expect = certCode(name, p.mod, p.iso);
+      var ok = expect === code.trim().toUpperCase();
+      var title = "Module " + p.mod;
+      COURSE.modules.forEach(function (m) { if (m.id === p.mod) title = m.title; });
+      el("vr").innerHTML = ok
+        ? '<div class="fb good"><b>Valid</b><p>' + esc(name) + ' &middot; ' + title + ' &middot; issued ' + humanDate(p.iso) + '</p></div>'
+        : '<div class="fb bad"><b>Does not match</b><p>That code was not issued for this name. Check the spelling of the name and every character of the code.</p></div>';
+    };
+  }
+
+  function route() {
+    var h = location.hash.replace(/^#\/?/, "").split("/");
+    if (!h[0]) return home();
+    if (h[0] === "m") return moduleView(parseInt(h[1], 10));
+    if (h[0] === "soon") return soonView(parseInt(h[1], 10));
+    if (h[0] === "l") return lessonView(h[1]);
+    if (h[0] === "q") return quizView(parseInt(h[1], 10));
+    if (h[0] === "g") return glossaryView();
+    if (h[0] === "cert") return certView(parseInt(h[1], 10) || 1);
+    if (h[0] === "verify") return verifyView();
+    return home();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+
+;(function(){var L=window.COURSE.modules[0].lessons;for(var i=0;i<L.length;i++){L[i].n=i+1;}})();
+
+</script>
+</body>
+</html>
