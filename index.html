@@ -435,8 +435,8 @@ COURSE.modules[0].quiz = {
   intro: "Fourteen questions. Ten correct passes the module. You get the reason after every answer, right or wrong.",
   items: [
     { q: "Which pair is a minimal pair?",
-      opts: ["cat / cats", "string / strong", "desk / desks", "sip / zip"], a: 3,
-      why: "<i>Sip</i> and <i>zip</i> differ in one sound, in the same place, and mean different things. <i>Cat/cats</i> and <i>desk/desks</i> add a sound. <i>String/strong</i> differs in two." },
+      opts: ["cat / cats", "string / sting", "desk / desks", "sip / zip"], a: 3,
+      why: "<i>Sip</i> and <i>zip</i> differ in one sound, in the same place, and mean different things. <i>Cat/cats</i>, <i>desk/desks</i> and <i>string/sting</i> each add a sound, so they are not minimal pairs." },
     { q: "The plural is [s] in <i>cats</i> and [z] in <i>dogs</i>. Which process explains it?",
       opts: ["Free variation", "Voicing assimilation", "Epenthesis", "Stress shift"], a: 1,
       why: "The plural copies the voicing of the last sound of the word: no buzz after /t/, buzz after /ɡ/. Copying a neighbour's voicing is assimilation." },
@@ -656,7 +656,7 @@ window.PRACTICE = {};
 
   PRACTICE.l8 = { goal: "Use the minimal-pair test, and tell a phoneme from an allophone.", types: [
     { name: "Which is a minimal pair?", gen: function () {
-      var items = [["<i>sip</i> / <i>zip</i>", "minimal", "one sound apart, same place, different meaning"], ["<i>bit</i> / <i>pit</i>", "minimal", "one sound apart, same place, different meaning"], ["<i>cat</i> / <i>cats</i>", "not minimal", "an extra sound is added"], ["<i>string</i> / <i>strong</i>", "not minimal", "two sounds differ"], ["<i>desk</i> / <i>desks</i>", "not minimal", "an extra sound is added"], ["<i>pin</i> / <i>spin</i>", "not minimal", "an extra sound is added at the front"]];
+      var items = [["<i>sip</i> / <i>zip</i>", "minimal", "one sound apart, same place, different meaning"], ["<i>bit</i> / <i>pit</i>", "minimal", "one sound apart, same place, different meaning"], ["<i>cat</i> / <i>cats</i>", "not minimal", "an extra sound is added"], ["<i>string</i> / <i>sting</i>", "not minimal", "an extra sound is added"], ["<i>desk</i> / <i>desks</i>", "not minimal", "an extra sound is added"], ["<i>pin</i> / <i>spin</i>", "not minimal", "an extra sound is added at the front"]];
       var it = pick(items);
       var other = it[1] === "minimal" ? "not minimal" : "minimal";
       return mc({ q: "Are " + it[0] + " a minimal pair?", t: it[1], why: "In " + it[0] + ", " + it[2] + "." },
@@ -720,14 +720,14 @@ window.PRACTICE = {};
     } },
     { name: "Which one belongs?", gen: function () {
       var items = [
-        { q: "Which sound is a voiceless fricative?", a: "/f/", why: "/f/ is made by forcing air through a gap with no buzz." },
-        { q: "Which sound is a voiced stop?", a: "/d/", why: "/d/ blocks the air completely and the folds buzz." },
-        { q: "Which sound is a nasal?", a: "/n/", why: "Air goes out through the nose for /n/." },
-        { q: "Which sound is an affricate?", a: "/tʃ/", why: "/tʃ/ is a stop that opens into a hiss." }
+        { q: "Which sound is a voiceless labiodental fricative?", a: "/f/", why: "/f/ is made by forcing air between the lower lip and the top teeth, with no buzz.", w: ["/s/", "/k/", "/m/"] },
+        { q: "Which sound is a voiced alveolar stop?", a: "/d/", why: "/d/ blocks the air completely at the ridge and the folds buzz.", w: ["/t/", "/n/", "/z/"] },
+        { q: "Which sound is a voiced alveolar nasal?", a: "/n/", why: "Air goes out through the nose for /n/, with the tongue at the ridge.", w: ["/m/", "/l/", "/d/"] },
+        { q: "Which sound is a voiceless postalveolar affricate?", a: "/tʃ/", why: "/tʃ/ is a stop that opens into a hiss.", w: ["/ʃ/", "/dʒ/", "/s/"] }
       ];
       var it = pick(items);
-      var wrongs = ["/s/", "/k/", "/m/", "/tʃ/", "/f/", "/d/", "/n/", "/z/"].filter(function (x) { return x !== it.a; }).slice(0, 3).map(function (x) { return { t: x, fb: "That sound has a different set of features. " + it.why }; });
-      return mc({ q: it.q, t: it.a, why: it.why }, wrongs);
+      return mc({ q: it.q, t: it.a, why: it.why },
+        it.w.map(function (x) { return { t: x, fb: "That sound does not fit every part of the description. " + it.why }; }));
     } }
   ] };
 
